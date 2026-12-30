@@ -5,3 +5,14 @@
 
 # Visual Studio Code - Workspace settings
 .vscode/
+
+# Dependencies and generated files
+node_modules/
+build/
+.react-router/
+*.tsbuildinfo
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example

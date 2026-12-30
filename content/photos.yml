@@ -1,0 +1,8 @@
+# Community photos. Put image files in public/images/photos/ and get consent from people shown.
+# image: file name; alt: describe the picture; event: file name from content/events/, without .md
+- image:
+  alt: Placeholder for a community photo
+  caption: Placeholder caption
+  credit: Placeholder photographer
+  event: placeholder-past-event
+  placeholder: true

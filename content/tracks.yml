@@ -1,0 +1,20 @@
+# Community music catalogue.
+# id:        permanent, unique; never reuse or change it
+# artists:   file names from content/artists/, without .md
+# challenge: file name from content/challenges/, without .md (optional)
+- id: placeholder-track-1
+  title: Placeholder Track One
+  artists: [placeholder-artist-a]
+  genres: [Placeholder genre]
+  year: 2026
+  url:
+  challenge: placeholder-past-challenge
+  placeholder: true
+
+- id: placeholder-track-2
+  title: Placeholder Track Two
+  artists: [placeholder-artist-a, placeholder-artist-b]
+  genres: [Placeholder genre]
+  year: 2026
+  url:
+  placeholder: true

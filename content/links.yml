@@ -1,0 +1,5 @@
+# Site-wide links. While a value is blank, the site shows a labelled placeholder.
+discord:      # Discord invite link (use one that never expires)
+newsletter:   # Newsletter sign-up page
+map_embed:    # Google My Maps: Share > Embed on my site > copy only the src="..." URL
+typeform_id: 01J83S3HPTVKNYT76JJ6THB6DY
