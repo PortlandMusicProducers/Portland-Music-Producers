@@ -1,0 +1,1793 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "503-distilling",
+      "geometry": {"type": "Point", "coordinates": [-122.648153, 45.488933]},
+      "properties": {
+        "name": "503 Distilling",
+        "categories": ["open-mics"],
+        "address": "4784 SE 17th Ave, Portland, OR 97202",
+        "website": "https://503distilling.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/14113984915"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "abide-fka-the-big-l",
+      "geometry": {"type": "Point", "coordinates": [-122.6794, 45.523636]},
+      "properties": {
+        "name": "ABIDE (FKA The Big L)",
+        "categories": ["live-music-venues"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "adx-art-design-xchange",
+      "geometry": {"type": "Point", "coordinates": [-122.654971, 45.519782]},
+      "properties": {
+        "name": "ADX (Art Design Xchange)",
+        "categories": ["other"],
+        "address": "417 SE 11th Ave, Portland, OR 97214",
+        "website": "https://artdesignxchange.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/226431836"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "aladdin-theater",
+      "geometry": {"type": "Point", "coordinates": [-122.654548, 45.500715]},
+      "properties": {
+        "name": "Aladdin Theater",
+        "categories": ["live-music-venues"],
+        "address": "3017 SE Milwaukie Ave, Portland, OR 97202",
+        "website": "https://www.aladdin-theater.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/132500809"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "alberta-alley",
+      "geometry": {"type": "Point", "coordinates": [-122.634533, 45.559227]},
+      "properties": {
+        "name": "Alberta Alley",
+        "categories": ["live-music-venues"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "alberta-rose-theatre",
+      "geometry": {"type": "Point", "coordinates": [-122.634568, 45.558837]},
+      "properties": {
+        "name": "Alberta Rose Theatre",
+        "categories": ["live-music-venues"],
+        "address": "3000 NE Alberta St, Portland, OR 97211",
+        "website": "https://albertarosetheatre.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/367529914"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ale-and-cider-house",
+      "geometry": {"type": "Point", "coordinates": [-122.656783, 45.34413]},
+      "properties": {
+        "name": "Ale & Cider House",
+        "categories": ["open-mics"],
+        "address": "1720 Willamette Falls Dr, West Linn, OR 97068",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "way/352640055"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "alleyway-cafe-and-bar",
+      "geometry": {"type": "Point", "coordinates": [-122.640565, 45.559228]},
+      "properties": {
+        "name": "Alleyway Cafe & Bar",
+        "categories": ["live-music-venues"],
+        "address": "2415 NE Alberta St, Portland, OR 97211",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "way/411888480"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anjuna",
+      "geometry": {"type": "Point", "coordinates": [-122.580997, 45.476828]},
+      "properties": {
+        "name": "Anjuna",
+        "categories": ["recording-studios"],
+        "address": "8029 SE Henry St, Portland, OR 97206",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "arbor-beer-lodge-and-brewery",
+      "geometry": {"type": "Point", "coordinates": [-122.681827, 45.5707]},
+      "properties": {
+        "name": "Arbor Beer Lodge & Brewery",
+        "categories": ["open-mics"],
+        "address": "6550 N Interstate Ave, Portland, OR 97217",
+        "website": "https://www.arborbeerlodge.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "relation/21203630"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "arlene-schnitzer-concert-hall",
+      "geometry": {"type": "Point", "coordinates": [-122.68152, 45.517157]},
+      "properties": {
+        "name": "Arlene Schnitzer Concert Hall",
+        "categories": ["live-music-venues"],
+        "address": "1037 SW Broadway, Portland, OR 97205",
+        "website": "https://www.portland5.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/141453095"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "artichoke-community-music",
+      "geometry": {"type": "Point", "coordinates": [-122.645468, 45.499732]},
+      "properties": {
+        "name": "Artichoke Community Music",
+        "categories": ["instrument-stores"],
+        "address": "2007 SE Powell Blvd, Portland, OR 97202",
+        "website": "https://www.artichokemusic.org/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/2371924351"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "azoth",
+      "geometry": {"type": "Point", "coordinates": [-122.573724, 45.554457]},
+      "properties": {
+        "name": "Azøth",
+        "categories": ["live-music-venues"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "barrel-room",
+      "geometry": {"type": "Point", "coordinates": [-122.671782, 45.523669]},
+      "properties": {
+        "name": "Barrel Room",
+        "categories": ["live-music-venues"],
+        "address": "120 NW Couch St, Portland, OR 97209",
+        "website": "https://www.barrelroompdx.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/13975942802"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "big-red-studio",
+      "geometry": {"type": "Point", "coordinates": [-122.306892, 45.513083]},
+      "properties": {
+        "name": "Big Red Studio",
+        "categories": ["recording-studios"],
+        "address": "SE Hurlburt Rd, Corbett, OR 97019",
+        "approximate": true,
+        "sources": {"position": "openstreetmap", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "black-diamond",
+      "geometry": {"type": "Point", "coordinates": [-122.496469, 45.512585]},
+      "properties": {
+        "name": "Black Diamond",
+        "categories": ["recording-studios"],
+        "address": "1424 SE 162nd Ave, Portland, OR 97233",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "black-water",
+      "geometry": {"type": "Point", "coordinates": [-122.656775, 45.535246]},
+      "properties": {
+        "name": "Black Water",
+        "categories": ["live-music-venues"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "black-water-records",
+      "geometry": {"type": "Point", "coordinates": [-122.662845, 45.54103]},
+      "properties": {
+        "name": "Black Water Records",
+        "categories": ["record-stores"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "blue-butler-studios",
+      "geometry": {"type": "Point", "coordinates": [-122.64164, 45.490244]},
+      "properties": {
+        "name": "Blue Butler Studios",
+        "categories": ["recording-studios"],
+        "address": "2400 SE Holgate Blvd, Portland, OR 97202",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bonejax",
+      "geometry": {"type": "Point", "coordinates": [-122.580717, 45.518923]},
+      "properties": {
+        "name": "BoneJax",
+        "categories": ["open-mics"],
+        "address": "8040 SE Stark St, Portland, OR 97215",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "way/1444376117"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "brave-and-fortune",
+      "geometry": {"type": "Point", "coordinates": [-122.657439, 45.512995]},
+      "properties": {
+        "name": "Brave and Fortune",
+        "categories": ["recording-studios"],
+        "address": "825 SE Madison St, Portland, OR 97214",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "brickhouse-bar-and-grill",
+      "geometry": {"type": "Point", "coordinates": [-122.671918, 45.632298]},
+      "properties": {
+        "name": "Brickhouse Bar & Grill",
+        "categories": ["live-music-venues"],
+        "address": "109 W 15th St, Vancouver, WA 98660",
+        "website": "https://www.vancouverbrickhouse.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/368710274"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bridge-city-sessions",
+      "geometry": {"type": "Point", "coordinates": [-122.650382, 45.499887]},
+      "properties": {
+        "name": "Bridge City Sessions",
+        "categories": ["live-music-venues"],
+        "address": "1440 SE Powell Boulevard Frontage Rd, Portland, OR 97202",
+        "website": "https://www.bridgecitysessions.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/6340654827"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bullets-burgers-and-brews",
+      "geometry": {"type": "Point", "coordinates": [-123.112499, 45.521124]},
+      "properties": {
+        "name": "Bullets, Burgers and Brews",
+        "categories": ["open-mics"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canton-phoenix",
+      "geometry": {"type": "Point", "coordinates": [-122.791547, 45.415878]},
+      "properties": {
+        "name": "Canton Phoenix",
+        "categories": ["open-mics"],
+        "address": "14455 SW Pacific Hwy, Tigard, OR 97224",
+        "website": "https://www.cantonphoenix.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/438736579"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cascade-bar-and-grill",
+      "geometry": {"type": "Point", "coordinates": [-122.517488, 45.617376]},
+      "properties": {
+        "name": "Cascade Bar & Grill",
+        "categories": ["live-music-venues"],
+        "address": "15000 SE Mill Plain Blvd, Vancouver, WA 98684",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "way/472828358"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "centaur-guitar",
+      "geometry": {"type": "Point", "coordinates": [-122.636732, 45.529602]},
+      "properties": {
+        "name": "Centaur Guitar",
+        "categories": ["instrument-stores"],
+        "address": "2833 NE Sandy Blvd, Portland, OR 97232",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "way/486880135"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "chapel-theater",
+      "geometry": {"type": "Point", "coordinates": [-122.620718, 45.446865]},
+      "properties": {
+        "name": "Chapel Theater",
+        "categories": ["open-mics"],
+        "address": "4107 SE Harrison St, Milwaukie, OR 97222",
+        "website": "https://chapeltheatremilwaukie.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/367924587"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cider-mill-and-fryer-tuck-chicken",
+      "geometry": {"type": "Point", "coordinates": [-122.706693, 45.475716]},
+      "properties": {
+        "name": "Cider Mill & Fryer Tuck Chicken",
+        "categories": ["open-mics"],
+        "address": "6712 SW Capitol Hwy, Portland, OR 97219",
+        "website": "https://www.cidermillpdx.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/289940962"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "clinton-street-coffeehouse",
+      "geometry": {"type": "Point", "coordinates": [-122.639497, 45.503328]},
+      "properties": {
+        "name": "Clinton Street Coffeehouse",
+        "categories": ["open-mics"],
+        "address": "2706 SE 26th Ave, Portland, OR 97202",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "way/482785526"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "control-voltage",
+      "geometry": {"type": "Point", "coordinates": [-122.67514, 45.550207]},
+      "properties": {
+        "name": "Control Voltage",
+        "categories": ["instrument-stores"],
+        "address": "3742 N Mississippi Ave, Portland, OR 97227",
+        "website": "https://www.controlvoltage.net/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/440241971"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "dantes",
+      "geometry": {"type": "Point", "coordinates": [-122.673689, 45.522943]},
+      "properties": {
+        "name": "Dante's",
+        "categories": ["live-music-venues"],
+        "address": "350 W Burnside St, Portland, OR 97209",
+        "website": "https://danteslive.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/6461084962"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "dead-aunt-thelmas",
+      "geometry": {"type": "Point", "coordinates": [-122.653297, 45.466795]},
+      "properties": {
+        "name": "Dead Aunt Thelma's",
+        "categories": ["recording-studios"],
+        "address": "7923 SE 13th Ave, Portland, OR 97202",
+        "website": "https://www.thelmas.com/",
+        "sources": {"position": "openstreetmap", "address": "pmp", "website": "openstreetmap"},
+        "osm": "way/335994686"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "destination-universe",
+      "geometry": {"type": "Point", "coordinates": [-122.576185, 45.463204]},
+      "properties": {
+        "name": "Destination: Universe!",
+        "categories": ["recording-studios"],
+        "address": "8448 SE Harney St, Portland, OR 97266",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "donnells-bar",
+      "geometry": {"type": "Point", "coordinates": [-122.671302, 45.627733]},
+      "properties": {
+        "name": "Donnell's Bar",
+        "categories": ["open-mics"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "eleven-studios",
+      "geometry": {"type": "Point", "coordinates": [-122.678246, 45.628977]},
+      "properties": {
+        "name": "Eleven Studios",
+        "categories": ["recording-studios"],
+        "address": "1012 Grant St, Vancouver, WA 98660",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "erebus",
+      "geometry": {"type": "Point", "coordinates": [-122.912542, 46.142555]},
+      "properties": {
+        "name": "Erebus",
+        "categories": ["live-music-venues"],
+        "website": "https://www.cultoferebus.com/",
+        "sources": {"position": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/12187394749"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "falcon-recording",
+      "geometry": {"type": "Point", "coordinates": [-122.650646, 45.522755]},
+      "properties": {
+        "name": "Falcon Recording",
+        "categories": ["recording-studios"],
+        "address": "15 SE 15th Ave, Portland, OR 97214",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "figure8sound",
+      "geometry": {"type": "Point", "coordinates": [-122.678495, 45.539401]},
+      "properties": {
+        "name": "Figure8sound",
+        "categories": ["recording-studios"],
+        "address": "1121 N Loring St Ste 104, Portland, OR 97227",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "firkin-tavern",
+      "geometry": {"type": "Point", "coordinates": [-122.654967, 45.508761]},
+      "properties": {
+        "name": "Firkin Tavern",
+        "categories": ["live-music-venues"],
+        "address": "1937 SE 11th Ave, Portland, OR 97214",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "way/368063703"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "flora",
+      "geometry": {"type": "Point", "coordinates": [-122.661667, 45.548526]},
+      "properties": {
+        "name": "Flora",
+        "categories": ["recording-studios"],
+        "address": "3535 NE Martin Luther King Jr Blvd, Portland, OR 97212",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fluff-and-gravy-studios",
+      "geometry": {"type": "Point", "coordinates": [-122.664834, 45.564778]},
+      "properties": {
+        "name": "Fluff & Gravy Studios",
+        "categories": ["recording-studios"],
+        "address": "5773 NE Rodney Ave, Portland, OR 97211",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fremont-recording",
+      "geometry": {"type": "Point", "coordinates": [-122.834535, 45.655288]},
+      "properties": {
+        "name": "Fremont Recording",
+        "categories": ["recording-studios"],
+        "address": "18100 NW Sauvie Island Rd, Portland, OR 97231",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "future-shock",
+      "geometry": {"type": "Point", "coordinates": [-122.646081, 45.522744]},
+      "properties": {
+        "name": "Future Shock",
+        "categories": ["record-stores"],
+        "address": "1914 E Burnside St, Portland, OR 97214",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "node/6319134088"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "guitar-center-clackamas",
+      "geometry": {"type": "Point", "coordinates": [-122.577419, 45.429445]},
+      "properties": {
+        "name": "Guitar Center",
+        "categories": ["instrument-stores"],
+        "address": "13029 SE 84th Ave, Clackamas, OR 97015",
+        "website": "https://stores.guitarcenter.com/or/clackamas/243",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/5255343981"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "guitar-center-hayden-meadows",
+      "geometry": {"type": "Point", "coordinates": [-122.679215, 45.593759]},
+      "properties": {
+        "name": "Guitar Center",
+        "categories": ["instrument-stores"],
+        "address": "1147 N Hayden Meadows Dr, Portland, OR 97217",
+        "website": "https://stores.guitarcenter.com/or/portland/246",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/3831573049"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "guitar-center-tigard",
+      "geometry": {"type": "Point", "coordinates": [-122.786733, 45.451122]},
+      "properties": {
+        "name": "Guitar Center",
+        "categories": ["instrument-stores"],
+        "sources": {"position": "openstreetmap"},
+        "osm": "node/6404680047"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "hanks-music-exchange",
+      "geometry": {"type": "Point", "coordinates": [-122.661287, 45.551025]},
+      "properties": {
+        "name": "Hank's Music Exchange",
+        "categories": ["instrument-stores"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "hawthorne-hideaway",
+      "geometry": {"type": "Point", "coordinates": [-122.642983, 45.512315]},
+      "properties": {
+        "name": "Hawthorne Hideaway",
+        "categories": ["live-music-venues"],
+        "address": "2221 SE Hawthorne Blvd, Portland, OR 97214",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "way/159115473"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "haymaker-bar",
+      "geometry": {"type": "Point", "coordinates": [-122.680076, 45.562785]},
+      "properties": {
+        "name": "Haymaker Bar",
+        "categories": ["open-mics"],
+        "address": "1233 N Killingsworth St, Portland, OR 97217",
+        "website": "https://www.haymakerportland.com",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/3712740795"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "holgate-library",
+      "geometry": {"type": "Point", "coordinates": [-122.58215, 45.490494]},
+      "properties": {
+        "name": "Holgate Library",
+        "categories": ["open-mics"],
+        "address": "7905 SE Holgate Blvd, Portland, OR 97206",
+        "website": "https://multcolib.org/library-location/holgate",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/32353143"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "holocene",
+      "geometry": {"type": "Point", "coordinates": [-122.655379, 45.517464]},
+      "properties": {
+        "name": "Holocene",
+        "categories": ["live-music-venues"],
+        "address": "1001 SE Morrison St, Portland, OR 97214",
+        "website": "https://www.holocene.org/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/408140928"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "honey-latte-cafe",
+      "geometry": {"type": "Point", "coordinates": [-122.655037, 45.513871]},
+      "properties": {
+        "name": "Honey Latte Cafe",
+        "categories": ["coffee-shop"],
+        "address": "1033 SE Main St, Portland, OR 97214",
+        "website": "https://www.honeylatte.cafe/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/4316212612"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "hostel-cafe",
+      "geometry": {"type": "Point", "coordinates": [-122.689543, 45.526285]},
+      "properties": {
+        "name": "Hostel Cafe",
+        "categories": ["open-mics"],
+        "address": "1810 NW Glisan St, Portland, OR",
+        "website": "https://www.hostelcafepdx.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/9805185631"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "influence-music-hall",
+      "geometry": {"type": "Point", "coordinates": [-122.987311, 45.523513]},
+      "properties": {
+        "name": "Influence Music Hall",
+        "categories": ["open-mics"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "jackpot-recording-studio",
+      "geometry": {"type": "Point", "coordinates": [-122.61096, 45.505197]},
+      "properties": {
+        "name": "Jackpot! Recording Studio",
+        "categories": ["recording-studios"],
+        "address": "2420 SE 50th Ave, Portland, OR 97206",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kboo",
+      "geometry": {"type": "Point", "coordinates": [-122.657369, 45.522493]},
+      "properties": {
+        "name": "KBOO",
+        "categories": ["other"],
+        "address": "20 SE 8th Ave, Portland, OR 97214",
+        "website": "https://www.kboo.fm/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/185665093"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kellys-olympian",
+      "geometry": {"type": "Point", "coordinates": [-122.676549, 45.519908]},
+      "properties": {
+        "name": "Kelly's Olympian",
+        "categories": ["live-music-venues"],
+        "address": "426 SW Washington St, Portland, OR 97204",
+        "website": "https://kellysolympian.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/6508507047"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kenton-club",
+      "geometry": {"type": "Point", "coordinates": [-122.68756, 45.582605]},
+      "properties": {
+        "name": "Kenton Club",
+        "categories": ["live-music-venues"],
+        "address": "2025 N Kilpatrick St, Portland, OR 97217",
+        "website": "https://www.kentonclub.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/367188649"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "landmark-saloon",
+      "geometry": {"type": "Point", "coordinates": [-122.612232, 45.505516]},
+      "properties": {
+        "name": "Landmark Saloon",
+        "categories": ["live-music-venues"],
+        "address": "4847 SE Division St, Portland, OR 97206",
+        "website": "https://landmarksaloon.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/255840736"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "latte-da-coffeehouse-and-wine-bar",
+      "geometry": {"type": "Point", "coordinates": [-122.668839, 45.649726]},
+      "properties": {
+        "name": "Latte da Coffeehouse & Wine Bar",
+        "categories": ["open-mics"],
+        "address": "205 E 39th St, Vancouver, WA 98663",
+        "website": "https://lattedacoffeehouse.com",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/12572213655"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "laurelthirst-public-house",
+      "geometry": {"type": "Point", "coordinates": [-122.634719, 45.526292]},
+      "properties": {
+        "name": "Laurelthirst Public House",
+        "categories": ["live-music-venues"],
+        "address": "2958 NE Glisan St, Portland, OR 97232",
+        "website": "https://laurelthirst.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/107392065"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "le-coupe-champagne-and-wine-bar",
+      "geometry": {"type": "Point", "coordinates": [-122.675635, 45.498812]},
+      "properties": {
+        "name": "Le Coupe Champagne and Wine Bar",
+        "categories": ["open-mics"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lydian-music-studios",
+      "geometry": {"type": "Point", "coordinates": [-122.637346, 45.528623]},
+      "properties": {
+        "name": "Lydian Music Studios",
+        "categories": ["open-mics"],
+        "address": "801 NE 28th Ave, Portland, OR 97232",
+        "website": "https://www.lydianmusicstudios.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/10279727352"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mad-greek-deli",
+      "geometry": {"type": "Point", "coordinates": [-122.867883, 45.558244]},
+      "properties": {
+        "name": "MAD GREEK DELI",
+        "categories": ["open-mics"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mcmenamins-als-den",
+      "geometry": {"type": "Point", "coordinates": [-122.683588, 45.522804]},
+      "properties": {
+        "name": "McMenamins Al's Den",
+        "categories": ["live-music-venues"],
+        "address": "303 SW 12th Ave, Portland, OR 97205",
+        "website": "https://www.mcmenamins.com/crystal-hotel/als-den",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/663564110"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mcmenamins-crystal-ballroom",
+      "geometry": {"type": "Point", "coordinates": [-122.684821, 45.522712]},
+      "properties": {
+        "name": "McMenamins Crystal Ballroom",
+        "categories": ["live-music-venues"],
+        "address": "406 SW 14th Ave, Portland, OR 97205",
+        "website": "https://www.crystalballroompdx.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/152299843"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mcmenamins-edgefield-concerts",
+      "geometry": {"type": "Point", "coordinates": [-122.405138, 45.538224]},
+      "properties": {
+        "name": "McMenamins Edgefield Concerts",
+        "categories": ["live-music-venues"],
+        "address": "2126 SW Halsey St, Troutdale, OR 97060",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "way/368810599"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mcmenamins-kennedy-school",
+      "geometry": {"type": "Point", "coordinates": [-122.630015, 45.5645]},
+      "properties": {
+        "name": "McMenamins Kennedy School",
+        "categories": ["live-music-venues"],
+        "address": "5736 NE 33rd Ave, Portland, OR 97211",
+        "website": "https://www.mcmenamins.com/kennedy-school",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "relation/12226748"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mcmenamins-mission-theater",
+      "geometry": {"type": "Point", "coordinates": [-122.688132, 45.526202]},
+      "properties": {
+        "name": "McMenamins Mission Theater",
+        "categories": ["live-music-venues"],
+        "address": "1624 NW Glisan St, Portland, OR 97209",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "way/186052170"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mcmenamins-white-eagle-saloon",
+      "geometry": {"type": "Point", "coordinates": [-122.675451, 45.540891]},
+      "properties": {
+        "name": "McMenamins White Eagle Saloon",
+        "categories": ["live-music-venues"],
+        "address": "836 N Russell St, Portland, OR 97227",
+        "website": "https://www.mcmenamins.com/white-eagle-saloon-hotel/white-eagle-saloon",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/3864346436"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "misfits-bar-lounge",
+      "geometry": {"type": "Point", "coordinates": [-122.5785, 45.540627]},
+      "properties": {
+        "name": "Misfits Bar + Lounge",
+        "categories": ["live-music-venues"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mississippi-pizza",
+      "geometry": {"type": "Point", "coordinates": [-122.675279, 45.548611]},
+      "properties": {
+        "name": "Mississippi Pizza",
+        "categories": ["live-music-venues"],
+        "address": "3552 N Mississippi Ave, Portland, OR 97227",
+        "website": "https://www.mississippipizza.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/348438593"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mississippi-studios",
+      "geometry": {"type": "Point", "coordinates": [-122.675851, 45.551446]},
+      "properties": {
+        "name": "Mississippi Studios",
+        "categories": ["live-music-venues"],
+        "address": "3939 N Mississippi Ave, Portland, OR 97227",
+        "website": "https://www.mississippistudios.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/300969729"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "momentum-studios-pdx",
+      "geometry": {"type": "Point", "coordinates": [-122.677073, 45.503436]},
+      "properties": {
+        "name": "Momentum Studios PDX",
+        "categories": ["recording-studios"],
+        "address": "2718 S Kelly Ave, Portland, OR 97201",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mothership-music",
+      "geometry": {"type": "Point", "coordinates": [-122.661841, 45.549081]},
+      "properties": {
+        "name": "Mothership Music",
+        "categories": ["instrument-stores"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "music-millennium",
+      "geometry": {"type": "Point", "coordinates": [-122.632071, 45.522686]},
+      "properties": {
+        "name": "Music Millennium",
+        "categories": ["record-stores"],
+        "address": "3158 E Burnside St, Portland, OR 97214",
+        "website": "https://www.musicmillennium.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/368067889"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "my-vinyl-underground",
+      "geometry": {"type": "Point", "coordinates": [-122.651671, 45.504984]},
+      "properties": {
+        "name": "My Vinyl Underground",
+        "categories": ["record-stores"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "nettleingham-audio",
+      "geometry": {"type": "Point", "coordinates": [-122.670517, 45.647014]},
+      "properties": {
+        "name": "Nettleingham Audio",
+        "categories": ["recording-studios"],
+        "address": "108 E 35th St, Vancouver, WA 98663",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "no-fun-bar",
+      "geometry": {"type": "Point", "coordinates": [-122.648381, 45.512332]},
+      "properties": {
+        "name": "No Fun Bar",
+        "categories": ["live-music-venues"],
+        "address": "1709 SE Hawthorne Blvd, Portland, OR 97214",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "node/6737784463"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "opal",
+      "geometry": {"type": "Point", "coordinates": [-122.599033, 45.497517]},
+      "properties": {
+        "name": "Opal",
+        "categories": ["recording-studios"],
+        "address": "6219 SE Powell Blvd, Portland, OR 97206",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "oregon-contemporary",
+      "geometry": {"type": "Point", "coordinates": [-122.685711, 45.583435]},
+      "properties": {
+        "name": "Oregon Contemporary",
+        "categories": ["live-music-venues"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "page-st-sound-lab",
+      "geometry": {"type": "Point", "coordinates": [-122.673493, 45.539663]},
+      "properties": {
+        "name": "Page St. Sound Lab",
+        "categories": ["recording-studios"],
+        "address": "687 N Page St, Portland, OR 97227",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "parrotdice-guitar-shop",
+      "geometry": {"type": "Point", "coordinates": [-122.71387, 45.468091]},
+      "properties": {
+        "name": "ParrotDice Guitar Shop",
+        "categories": ["instrument-stores"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "penalties-sports-pub",
+      "geometry": {"type": "Point", "coordinates": [-122.670802, 45.626284]},
+      "properties": {
+        "name": "Penalties Sports Pub",
+        "categories": ["open-mics"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pizzario",
+      "geometry": {"type": "Point", "coordinates": [-122.98537, 45.522852]},
+      "properties": {
+        "name": "Pizzario",
+        "categories": ["open-mics"],
+        "address": "337 E Main St, Hillsboro, OR",
+        "website": "http://pizzariopdx.squarespace.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/125823296"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "polaris-hall",
+      "geometry": {"type": "Point", "coordinates": [-122.67376, 45.562114]},
+      "properties": {
+        "name": "Polaris Hall",
+        "categories": ["live-music-venues"],
+        "sources": {"position": "openstreetmap"},
+        "osm": "way/259847263"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "portland-music-company-beaverton",
+      "geometry": {"type": "Point", "coordinates": [-122.780602, 45.486939]},
+      "properties": {
+        "name": "Portland Music Company - Beaverton",
+        "categories": ["instrument-stores"],
+        "address": "10075 SW Beaverton Hillsdale Hwy, Beaverton, OR 97005",
+        "website": "https://www.portlandmusiccompany.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/453465638"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "portland-music-company-broadway",
+      "geometry": {"type": "Point", "coordinates": [-122.639913, 45.534985]},
+      "properties": {
+        "name": "Portland Music Company - Broadway",
+        "categories": ["instrument-stores"],
+        "address": "2502 NE Broadway, Portland, OR 97232",
+        "website": "https://portlandmusiccompany.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/471782303"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "portland-music-company-division",
+      "geometry": {"type": "Point", "coordinates": [-122.535924, 45.503834]},
+      "properties": {
+        "name": "Portland Music Company - Division",
+        "categories": ["instrument-stores"],
+        "address": "12334 SE Division St, Portland, OR 97236",
+        "website": "https://portlandmusiccompany.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/369170813"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "portland-underground-recording",
+      "geometry": {"type": "Point", "coordinates": [-122.677073, 45.503436]},
+      "properties": {
+        "name": "Portland Underground Recording",
+        "categories": ["recording-studios"],
+        "address": "2718 S Kelly Ave, Portland, OR 97201",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "primal-recording",
+      "geometry": {"type": "Point", "coordinates": [-122.670171, 45.4958]},
+      "properties": {
+        "name": "Primal Recording",
+        "categories": ["recording-studios"],
+        "address": "South Waterfront, Portland, OR 97239",
+        "approximate": true,
+        "sources": {"position": "openstreetmap", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "psanctum-thrift",
+      "geometry": {"type": "Point", "coordinates": [-122.652948, 45.493627]},
+      "properties": {
+        "name": "Psanctum Thrift",
+        "categories": ["open-mics"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "queen-jane-music-studios",
+      "geometry": {"type": "Point", "coordinates": [-122.58308, 45.471751]},
+      "properties": {
+        "name": "Queen Jane Music Studios",
+        "categories": ["recording-studios"],
+        "address": "7051 SE 78th Ave, Portland, OR 97206",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rae-loft",
+      "geometry": {"type": "Point", "coordinates": [-122.642866, 45.528456]},
+      "properties": {
+        "name": "Rae Loft",
+        "categories": ["open-mics"],
+        "address": "2222 NE Oregon St, Portland, OR 97232",
+        "website": "https://www.raeloftpdx.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/12963851101"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "revolution-hall",
+      "geometry": {"type": "Point", "coordinates": [-122.652112, 45.519135]},
+      "properties": {
+        "name": "Revolution Hall",
+        "categories": ["live-music-venues"],
+        "address": "1300 SE Stark St, Portland, OR 97214",
+        "website": "https://revolutionhall.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/4393000485"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rhythm-traders",
+      "geometry": {"type": "Point", "coordinates": [-122.661313, 45.551026]},
+      "properties": {
+        "name": "Rhythm Traders",
+        "categories": ["instrument-stores"],
+        "address": "3904 NE Martin Luther King Junior Blvd, Portland, OR 97212",
+        "website": "https://rhythmtraders.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/41375158"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "robert-lang-studios",
+      "geometry": {"type": "Point", "coordinates": [-122.386042, 47.770112]},
+      "properties": {
+        "name": "Robert Lang Studios",
+        "categories": ["recording-studios"],
+        "address": "19351 23rd Ave NW, Shoreline, WA 98177",
+        "sources": {"position": "openstreetmap", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rogue-eastside-pub-and-pilot-brewery",
+      "geometry": {"type": "Point", "coordinates": [-122.656514, 45.516005]},
+      "properties": {
+        "name": "Rogue Eastside Pub & Pilot Brewery",
+        "categories": ["open-mics"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rontoms",
+      "geometry": {"type": "Point", "coordinates": [-122.659404, 45.522692]},
+      "properties": {
+        "name": "Rontoms",
+        "categories": ["live-music-venues"],
+        "address": "600 E Burnside St, Portland, OR 97214",
+        "website": "http://www.rontoms.net/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/107768499"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rose-and-thistle-public-house",
+      "geometry": {"type": "Point", "coordinates": [-122.641821, 45.534787]},
+      "properties": {
+        "name": "Rose & Thistle Public House",
+        "categories": ["open-mics"],
+        "address": "2314 NE Broadway, Portland, OR 97232",
+        "website": "https://www.roseandthistlepdx.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/39241740"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "roseland-theater",
+      "geometry": {"type": "Point", "coordinates": [-122.676141, 45.523322]},
+      "properties": {
+        "name": "Roseland Theater",
+        "categories": ["live-music-venues"],
+        "address": "8 NW 6th Ave, Portland, OR 97209",
+        "website": "https://www.roselandpdx.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/207186677"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ross-island-grocery-and-cafe",
+      "geometry": {"type": "Point", "coordinates": [-122.67577, 45.497822]},
+      "properties": {
+        "name": "Ross Island Grocery & Cafe",
+        "categories": ["open-mics"],
+        "address": "3502 S Corbett Ave, Portland, OR 97239",
+        "website": "https://www.rossislandgrocery.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/4295332749"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rumpus-room",
+      "geometry": {"type": "Point", "coordinates": [-122.554382, 45.504417]},
+      "properties": {
+        "name": "Rumpus Room",
+        "categories": ["live-music-venues"],
+        "address": "10555 SE Division St, Portland, OR 97266",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "node/3728098104"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "salud-wine-bar",
+      "geometry": {"type": "Point", "coordinates": [-122.404476, 45.584437]},
+      "properties": {
+        "name": "Salud! Wine Bar",
+        "categories": ["open-mics"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "scenic-burrows",
+      "geometry": {"type": "Point", "coordinates": [-122.627176, 45.634687]},
+      "properties": {
+        "name": "Scenic Burrows",
+        "categories": ["recording-studios"],
+        "address": "4009 E 18th St, Vancouver, WA 98661",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shanghai-tunnel-bar",
+      "geometry": {"type": "Point", "coordinates": [-122.672579, 45.52262]},
+      "properties": {
+        "name": "Shanghai Tunnel Bar",
+        "categories": ["live-music-venues"],
+        "address": "211 SW Ankeny St, Portland, OR 97204",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "node/6461084952"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "show-bar",
+      "geometry": {"type": "Point", "coordinates": [-122.652357, 45.519148]},
+      "properties": {
+        "name": "Show Bar",
+        "categories": ["live-music-venues"],
+        "address": "1300 SE Stark St, Portland, OR 97214",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "node/13309696575"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sloth-city-studios",
+      "geometry": {"type": "Point", "coordinates": [-122.677073, 45.503436]},
+      "properties": {
+        "name": "Sloth City Studios",
+        "categories": ["recording-studios"],
+        "address": "2718 S Kelly Ave Ste a, Portland, OR 97201",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "smeads-pub",
+      "geometry": {"type": "Point", "coordinates": [-122.332671, 45.577829]},
+      "properties": {
+        "name": "Smeads Pub",
+        "categories": ["open-mics"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "specks-records-and-tapes",
+      "geometry": {"type": "Point", "coordinates": [-122.686608, 45.582712]},
+      "properties": {
+        "name": "Speck's Records & Tapes",
+        "categories": ["record-stores"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "stage-722",
+      "geometry": {"type": "Point", "coordinates": [-122.655366, 45.517696]},
+      "properties": {
+        "name": "Stage 722",
+        "categories": ["live-music-venues"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "star-theater-and-starlight-lounge",
+      "geometry": {"type": "Point", "coordinates": [-122.67676, 45.52338]},
+      "properties": {
+        "name": "Star Theater and Starlight Lounge",
+        "categories": ["live-music-venues"],
+        "address": "13 NW 6th Ave, Portland, OR 97209",
+        "website": "https://www.startheaterportland.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/207186679"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "starday-tavern",
+      "geometry": {"type": "Point", "coordinates": [-122.595508, 45.48932]},
+      "properties": {
+        "name": "Starday Tavern",
+        "categories": ["open-mics"],
+        "address": "6517 SE Foster Rd, Portland, OR 97206",
+        "website": "https://stardaytavern.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/1996174387"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "strum",
+      "geometry": {"type": "Point", "coordinates": [-122.651151, 45.519438]},
+      "properties": {
+        "name": "Strum",
+        "categories": ["instrument-stores"],
+        "address": "1415 SE Stark St, Portland, OR 97214",
+        "website": "https://strumpdx.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/7194237686"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "swan-dive",
+      "geometry": {"type": "Point", "coordinates": [-122.66103, 45.51751]},
+      "properties": {
+        "name": "Swan Dive",
+        "categories": ["live-music-venues"],
+        "address": "727 SE Grand Ave, Portland, OR 97214",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "way/257211616"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-12th-fret",
+      "geometry": {"type": "Point", "coordinates": [-122.641339, 45.516341]},
+      "properties": {
+        "name": "The 12th Fret",
+        "categories": ["instrument-stores"],
+        "address": "2402 SE Belmont St, Portland, OR 97214",
+        "website": "https://www.the12thfret.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/5312740633"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-1905",
+      "geometry": {"type": "Point", "coordinates": [-122.675274, 45.55197]},
+      "properties": {
+        "name": "The 1905",
+        "categories": ["live-music-venues"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-bear-paw-inn",
+      "geometry": {"type": "Point", "coordinates": [-122.654553, 45.499825]},
+      "properties": {
+        "name": "The Bear Paw Inn",
+        "categories": ["open-mics"],
+        "address": "3237 SE Milwaukie Ave, Portland, OR 97202",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "way/368063568"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-bossanova-ballroom",
+      "geometry": {"type": "Point", "coordinates": [-122.658152, 45.522808]},
+      "properties": {
+        "name": "The Bossanova Ballroom",
+        "categories": ["live-music-venues"],
+        "sources": {"position": "openstreetmap"},
+        "osm": "node/9968703390"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-craft-factory",
+      "geometry": {"type": "Point", "coordinates": [-122.666961, 45.55628]},
+      "properties": {
+        "name": "The Craft Factory",
+        "categories": ["open-mics"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-den",
+      "geometry": {"type": "Point", "coordinates": [-122.664572, 45.515572]},
+      "properties": {
+        "name": "THE DEN",
+        "categories": ["live-music-venues"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-eastburn",
+      "geometry": {"type": "Point", "coordinates": [-122.64735, 45.522739]},
+      "properties": {
+        "name": "The Eastburn",
+        "categories": ["open-mics"],
+        "address": "1800 E Burnside St, Portland, OR 97214",
+        "website": "https://theeastburn.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/1213730816"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-get-down-music-venue",
+      "geometry": {"type": "Point", "coordinates": [-122.659555, 45.518139]},
+      "properties": {
+        "name": "The Get Down Music Venue",
+        "categories": ["live-music-venues"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-goodfoot",
+      "geometry": {"type": "Point", "coordinates": [-122.636335, 45.519409]},
+      "properties": {
+        "name": "The Goodfoot",
+        "categories": ["live-music-venues"],
+        "address": "2845 SE Stark St, Portland, OR 97214",
+        "website": "https://thegoodfoot.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/925962808"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-hallowed-halls",
+      "geometry": {"type": "Point", "coordinates": [-122.597091, 45.49051]},
+      "properties": {
+        "name": "The Hallowed Halls",
+        "categories": ["recording-studios"],
+        "address": "4420 SE 64th Ave, Portland, OR 97206",
+        "website": "https://thehallowedhalls.com/",
+        "sources": {"position": "openstreetmap", "address": "pmp", "website": "openstreetmap"},
+        "osm": "node/13587047975"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-headliners-club",
+      "geometry": {"type": "Point", "coordinates": [-122.742824, 45.395621]},
+      "properties": {
+        "name": "The Headliners Club",
+        "categories": ["live-music-venues"],
+        "address": "17880 McEwan Rd, Lake Oswego, OR 97035",
+        "website": "https://theheadlinersclub.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/10653096224"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-high-water-mark",
+      "geometry": {"type": "Point", "coordinates": [-122.661114, 45.57196]},
+      "properties": {
+        "name": "The High Water Mark",
+        "categories": ["open-mics"],
+        "address": "6800 NE Martin Luther King Junior Blvd, Portland, OR 97211",
+        "website": "https://www.highwatermarklounge.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/367310681"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-lariat-lounge",
+      "geometry": {"type": "Point", "coordinates": [-122.485259, 45.50438]},
+      "properties": {
+        "name": "The Lariat Lounge",
+        "categories": ["open-mics"],
+        "address": "17238 SE Division St, Portland, OR 97236",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "way/370996131"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-lazy-eye",
+      "geometry": {"type": "Point", "coordinates": [-123.110576, 45.519544]},
+      "properties": {
+        "name": "The Lazy Eye",
+        "categories": ["open-mics"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-map-room",
+      "geometry": {"type": "Point", "coordinates": [-122.63847, 45.484698]},
+      "properties": {
+        "name": "The Map Room",
+        "categories": ["recording-studios"],
+        "address": "2710 SE Steele St, Portland, OR 97202",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-nest-lounge",
+      "geometry": {"type": "Point", "coordinates": [-122.637715, 45.516594]},
+      "properties": {
+        "name": "The Nest Lounge",
+        "categories": ["open-mics"],
+        "address": "2715 SE Belmont St, Portland, OR 97214",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "way/368235095"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-old-church-concert-hall",
+      "geometry": {"type": "Point", "coordinates": [-122.685602, 45.515144]},
+      "properties": {
+        "name": "The Old Church Concert Hall",
+        "categories": ["live-music-venues"],
+        "address": "1422 SW 11th Ave, Portland, OR 97201",
+        "website": "https://www.tocportland.org/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/361504822"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-rye-room",
+      "geometry": {"type": "Point", "coordinates": [-122.67375, 45.479259]},
+      "properties": {
+        "name": "The Rye Room",
+        "categories": ["recording-studios"],
+        "address": "6200 S Virginia Ave, Portland, OR 97239",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-ship-tavern",
+      "geometry": {"type": "Point", "coordinates": [-122.713063, 45.467708]},
+      "properties": {
+        "name": "The Ship Tavern",
+        "categories": ["open-mics"],
+        "address": "7827 SW 35th Ave, Portland, OR 97219",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "way/291415835"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-showdown",
+      "geometry": {"type": "Point", "coordinates": [-122.652834, 45.501044]},
+      "properties": {
+        "name": "The Showdown",
+        "categories": ["live-music-venues"],
+        "address": "1195 SE Powell Blvd, Portland, OR",
+        "website": "https://www.showdownpdx.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/13973216101"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-waypost",
+      "geometry": {"type": "Point", "coordinates": [-122.666505, 45.545774]},
+      "properties": {
+        "name": "The Waypost",
+        "categories": ["live-music-venues"],
+        "address": "3120 N Williams Ave, Portland, OR 97227",
+        "website": "https://thewaypost.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/498661237"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "thunder-road-guitars-pdx",
+      "geometry": {"type": "Point", "coordinates": [-122.688147, 45.526544]},
+      "properties": {
+        "name": "Thunder Road Guitars PDX",
+        "categories": ["instrument-stores"],
+        "address": "1639 NW Glisan St, Portland, OR",
+        "website": "https://thunderroadguitars.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/9805185629"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "toadhouse",
+      "geometry": {"type": "Point", "coordinates": [-122.68042, 45.583201]},
+      "properties": {
+        "name": "Toadhouse",
+        "categories": ["recording-studios"],
+        "address": "1303 N McClellan St, Portland, OR 97217",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tomorrow-records",
+      "geometry": {"type": "Point", "coordinates": [-122.658511, 45.512101]},
+      "properties": {
+        "name": "Tomorrow Records",
+        "categories": ["record-stores"],
+        "address": "700 SE Hawthorne Blvd, Portland, OR 97214",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "node/11079668505"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tonys-instrument-repair-and-sales",
+      "geometry": {"type": "Point", "coordinates": [-122.593374, 45.530338]},
+      "properties": {
+        "name": "Tony's Instrument Repair & Sales",
+        "categories": ["instrument-stores"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "trade-up-music-alberta",
+      "geometry": {"type": "Point", "coordinates": [-122.646027, 45.558935]},
+      "properties": {
+        "name": "Trade Up Music",
+        "categories": ["instrument-stores"],
+        "address": "1834 NE Alberta St, Portland, OR 97211",
+        "website": "https://www.tradeupmusic.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/367545412"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "trade-up-music-division",
+      "geometry": {"type": "Point", "coordinates": [-122.614019, 45.505492]},
+      "properties": {
+        "name": "Trade Up Music",
+        "categories": ["instrument-stores"],
+        "address": "4701 SE Division St, Portland, OR 97206",
+        "website": "https://www.tradeupmusic.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/421259947"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "trap-restaurant",
+      "geometry": {"type": "Point", "coordinates": [-122.609235, 45.495296]},
+      "properties": {
+        "name": "Trap Restaurant",
+        "categories": ["open-mics"],
+        "address": "3805 SE 52nd Ave, Portland, OR 97206",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "way/543199328"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "turn-turn-turn",
+      "geometry": {"type": "Point", "coordinates": [-122.666744, 45.562598]},
+      "properties": {
+        "name": "Turn! Turn! Turn!",
+        "categories": ["live-music-venues"],
+        "address": "8 NE Killingsworth St, Portland, OR 97211",
+        "website": "https://turnturnturnpdx.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "node/6260902816"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "twilight-cafe-and-bar",
+      "geometry": {"type": "Point", "coordinates": [-122.660514, 45.516672]},
+      "properties": {
+        "name": "Twilight Cafe & Bar",
+        "categories": ["live-music-venues"],
+        "address": "832 SE Grand Ave, Portland, OR 97214",
+        "website": "https://www.twilightcafeandbar.com/",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap", "website": "openstreetmap"},
+        "osm": "way/226431838"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "underbar",
+      "geometry": {"type": "Point", "coordinates": [-122.670213, 45.634263]},
+      "properties": {
+        "name": "UnderBar",
+        "categories": ["live-music-venues"],
+        "sources": {"position": "google-my-maps"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "village-roots-studio",
+      "geometry": {"type": "Point", "coordinates": [-122.714051, 45.468192]},
+      "properties": {
+        "name": "Village Roots Studio",
+        "categories": ["recording-studios"],
+        "address": "7800 SW 36th Ave Ste 2, Portland, OR 97219",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wildwood-sound",
+      "geometry": {"type": "Point", "coordinates": [-122.675904, 45.500001]},
+      "properties": {
+        "name": "Wildwood Sound",
+        "categories": ["recording-studios"],
+        "address": "120 SW Grover St B2 STE 02, Portland, OR 97239",
+        "sources": {"position": "us-census", "address": "pmp"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wonder-ballroom",
+      "geometry": {"type": "Point", "coordinates": [-122.663501, 45.540682]},
+      "properties": {
+        "name": "Wonder Ballroom",
+        "categories": ["live-music-venues"],
+        "address": "123 NE Russell St, Portland, OR 97212",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "way/41432906"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "zero-wave",
+      "geometry": {"type": "Point", "coordinates": [-122.674537, 45.562554]},
+      "properties": {
+        "name": "Zero Wave",
+        "categories": ["live-music-venues"],
+        "address": "720 N Killingsworth St, Portland, OR 97217",
+        "sources": {"position": "openstreetmap", "address": "openstreetmap"},
+        "osm": "node/3675969291"
+      }
+    }
+  ]
+}

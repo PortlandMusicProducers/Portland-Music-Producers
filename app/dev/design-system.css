@@ -1,0 +1,55 @@
+/* Layout for the development-only design system page. Every selector starts with .ds, so nothing here reaches the site. */
+.ds { padding: clamp(2rem, 5vw, 4rem) var(--gutter) 6rem; }
+.ds .ds-title { font-size: clamp(2.5rem, 6vw, 5rem); }
+.ds-intro { margin-top: 1rem; }
+.ds-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.5rem; font-weight: 700; }
+.ds-section { margin-top: 5rem; padding-top: 1rem; border-top: 3px solid var(--ink); }
+.ds-section > * + * { margin-top: 1.25rem; }
+.ds-heading { font-size: 2.25rem; font-weight: 850; line-height: 1.1; }
+.ds-section > .ds-subheading { margin-top: 2.5rem; font-size: 1.375rem; font-weight: 800; }
+.ds code { font: 0.875rem/1.4 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+
+.ds-scroll { overflow-x: auto; }
+.ds table { width: 100%; border-collapse: collapse; }
+.ds th, .ds td { padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--ink); text-align: left; vertical-align: middle; }
+.ds td:last-child { min-width: 14rem; }
+.ds td code { white-space: nowrap; }
+.ds .ds-uses code { white-space: normal; }
+.ds td > .category-icon { display: block; }
+.ds-swatch { display: block; flex: none; width: 3.5rem; height: 2rem; border: 1px solid var(--ink); }
+.ds-inline { display: flex; align-items: center; gap: 0.5rem; }
+.ds-uses summary { cursor: pointer; font-weight: 700; }
+.ds-uses ul { margin: 0.5rem 0 0; padding: 0; list-style: none; font-size: 0.875rem; }
+.ds-uses li + li { margin-top: 0.4rem; }
+
+.ds-palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 2rem 1.5rem; padding: 0; list-style: none; }
+.ds-palette li > * + * { margin-top: 0.5rem; }
+.ds-big-swatch { display: block; height: 9rem; border: 1px solid var(--ink); }
+.ds-pair { display: flex; width: 9rem; height: 3rem; border: 1px solid var(--ink); }
+.ds-pair span { flex: 1; }
+.ds-sample-text { display: inline-block; padding: 0.4rem 0.8rem; border: 1px solid var(--ink); font-weight: 750; }
+
+.ds-label { display: flex; flex-wrap: wrap; gap: 0 1rem; max-width: none; }
+.ds-type { padding: 1.25rem 0; border-bottom: 1px solid var(--ink); }
+.ds-type-sample { margin-top: 0.75rem; overflow-x: clip; }
+.ds-type-sample .wall { margin: 0; }
+.ds .ds-bare { padding: 0; background: none; }
+
+.ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.ds-marker svg { display: block; }
+.ds-grounds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); }
+.ds-grounds > div { padding: 1.5rem; }
+.ds-grounds > div > * + * { margin-top: 1rem; }
+.ds-panel { padding: clamp(1.25rem, 3vw, 2.5rem); }
+.ds-panel > * + * { margin-top: 1.5rem; }
+.ds-sidebar { max-width: 24rem; border: 3px solid var(--ink); background: var(--paper); }
+.ds .ds-map { height: 36rem; border: 3px solid var(--ink); }
+
+.ds-shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 2rem; align-items: end; padding: 0; list-style: none; }
+.ds-shapes li > * { display: block; }
+.ds-shapes .tone-bars { display: flex; }
+.ds-shapes code { margin-top: 0.75rem; }
+.ds-cuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 2rem; align-items: end; }
+.ds .ds-cuts figure { margin: 0; padding: 0; }
+.ds .ds-cuts .object { position: static; display: block; width: auto; }
+.ds-line { display: block; width: 8rem; border-top: solid var(--ink); }

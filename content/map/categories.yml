@@ -1,0 +1,12 @@
+# Map categories, in the order the filters appear. A category shows once a location uses it.
+# id: used by locations.geojson. Colors and icons are in app/map/categoryStyles.ts
+- { id: recording-studios, name: Recording Studios }
+- { id: live-music-venues, name: Live Music Venues }
+- { id: open-mics, name: Open Mics }
+- { id: instrument-stores, name: Instrument Stores }
+- { id: record-stores, name: Record Stores }
+- { id: rehearsal-spaces, name: Rehearsal Spaces }
+- { id: music-school, name: Music School }
+- { id: community-centers-libraries, name: Community Centers / Libraries }
+- { id: coffee-shop, name: Coffee Shop }
+- { id: other, name: Other / Unsorted }

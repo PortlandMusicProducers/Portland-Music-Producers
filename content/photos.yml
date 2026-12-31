@@ -1,0 +1,19 @@
+# Community photos, in gallery order. Add files with: npm run import-image
+# Only add photos when the people shown are happy to be on the website.
+# id:  the name used by import-image, without "photos/"
+# alt: describe the picture for people who can't see it
+- id: studio-meetup-october
+  alt: About twenty-five music makers posing in a wood-paneled recording studio, with microphones, drums and a keyboard in the foreground
+  caption: Studio meetup, October 2025
+- id: park-jam
+  alt: One person playing an orange bass guitar beside another playing a small electronic instrument on their lap, outdoors
+  caption: Jamming in the park, June 2025
+- id: park-hang
+  alt: Four people sitting on the grass in a park, talking and laughing
+  caption: Park hang, June 2025
+- id: hallway-group
+  alt: A group striking silly poses in a wide hallway with exposed timber beams and yellow doorways
+  caption: Being normal in a hallway, September 2025
+- id: studio-meetup-february
+  alt: A group gathered around a leather couch in a studio lounge lit by hanging bulbs
+  caption: Studio meetup, February 2025
