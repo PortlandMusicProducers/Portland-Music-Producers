@@ -1,0 +1,78 @@
+/* Homepage only. Freeform artwork is positioned in compositions/home.ts, not here. */
+.hero { background: var(--yellow); }
+.hero > .anchor-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  min-height: min(48rem, calc(100vh - 5.5rem));
+  padding-bottom: clamp(6rem, 12vw, 12rem);
+}
+.hero-words { justify-self: start; position: relative; z-index: 3; padding: clamp(1.5rem, 3vw, 3rem) 0 0 var(--gutter); }
+.hero h1 { font-size: clamp(4rem, 10.2vw, 11.5rem); line-height: 0.8; letter-spacing: -0.045em; }
+.hero h1 span { display: block; width: max-content; }
+.hero h1 span:nth-child(1) { font-stretch: 125%; }
+.hero h1 span:nth-child(2) { font-stretch: 104%; }
+.hero h1 span:nth-child(3) { font-stretch: 76%; }
+.hero .lead { margin-top: clamp(1.5rem, 2.6vw, 2.5rem); max-width: 22ch; }
+.actions { margin-top: 1.5rem; }
+.hero-next { max-width: 24ch; margin-top: 1.25rem; font-weight: 700; }
+.hero-photo img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 45% 50%; border-radius: 50% 0 0 0 / 62% 0 0 0; }
+
+.band { padding: clamp(4.5rem, 10vw, 10rem) var(--gutter); }
+.band > .anchor-content > * + * { margin-top: clamp(1.75rem, 3.5vw, 3.5rem); }
+.events { background: var(--blue); color: var(--paper); padding-bottom: clamp(9rem, 17vw, 17rem); }
+
+.about { padding-top: clamp(6rem, 13vw, 14rem); }
+.about-photos { width: 84%; margin-left: calc(var(--gutter) * -1); }
+.about-photos > .anchor-content > img { width: 78%; }
+.band .about-words { display: grid; gap: 1.75rem; max-width: 62rem; margin-top: clamp(5rem, 9vw, 9rem); margin-left: auto; }
+.about .lead { max-width: 46ch; }
+.about .object .cut-arch { width: 100%; border-radius: 50% 50% 0 0 / 34% 34% 0 0; }
+
+.challenges { background: var(--pink); }
+.challenges h2 { max-width: 9ch; }
+.wall-title { padding-top: clamp(2rem, 5vw, 5rem); }
+.wall { display: flex; flex-wrap: wrap; gap: 0 0.35em; padding: 0; list-style: none; font-size: clamp(2.1rem, 6.6vw, 6.5rem); font-weight: 900; line-height: 0.94; letter-spacing: -0.035em; }
+.wall li:nth-child(4n + 1) { font-stretch: 100%; }
+.wall li:nth-child(4n + 2) { font-stretch: 64%; }
+.wall li:nth-child(4n + 3) { font-stretch: 122%; }
+.wall li:nth-child(4n) { font-stretch: 82%; font-weight: 420; }
+.wall a { text-decoration: none; }
+.wall a:hover { background: var(--ink); color: var(--pink); }
+
+.map { background: var(--mint); }
+.map h2 { max-width: 8ch; }
+.map-poster {
+  display: grid; place-items: center; height: clamp(24rem, 70vh, 44rem);
+  background:
+    linear-gradient(118deg, transparent 46%, var(--blue) 46% 52%, transparent 52%),
+    repeating-linear-gradient(0deg, transparent 0 3.6rem, var(--mint) 3.6rem 4rem),
+    repeating-linear-gradient(90deg, transparent 0 5.6rem, var(--mint) 5.6rem 6rem),
+    var(--paper);
+}
+.map-poster:hover .button { background: var(--red); color: var(--ink); }
+
+.join { overflow: clip; background: var(--red); }
+.join-photo { width: 100%; max-height: 52rem; object-fit: cover; object-position: 50% 78%; }
+.join-words { padding: clamp(2.5rem, 6vw, 6rem) var(--gutter) clamp(5rem, 10vw, 10rem); }
+.join h2 { font-size: clamp(3.25rem, 11.5vw, 12rem); font-stretch: 84%; line-height: 0.84; letter-spacing: -0.04em; }
+.join .channels { margin-top: clamp(3rem, 6vw, 6rem); max-width: 60rem; }
+
+.tone-bars { display: flex; align-items: flex-end; gap: 5%; aspect-ratio: 5 / 3; }
+.tone-bars button { flex: 1; min-width: 0; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
+.tone-bars span { display: block; height: 100%; transform-origin: bottom; }
+.tone-bars button:hover span { filter: brightness(1.25); }
+@media (prefers-reduced-motion: no-preference) {
+  .tone-bars [data-played] { animation: pluck 0.5s cubic-bezier(0.2, 2.2, 0.4, 1); }
+}
+@keyframes pluck { from { transform: scaleY(1.25); } to { transform: none; } }
+
+@media (max-width: 45rem) {
+  .hero > .anchor-content { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; min-height: 0; padding-bottom: 7rem; }
+  .hero h1 { font-size: clamp(4rem, 23vw, 10rem); }
+  .hero-words { padding-right: var(--gutter); }
+  .hero-photo { margin-left: var(--gutter); }
+  .about-photos { width: auto; margin-right: var(--gutter); }
+  .about-photos > .anchor-content > img { width: 100%; }
+  .band .about-words { margin-top: 15rem; }
+}

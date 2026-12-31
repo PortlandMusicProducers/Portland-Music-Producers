@@ -1,17 +1,25 @@
 // The only place pages get data from. Everything is async and returns the types in
 // app/domain, so the files behind it can be replaced by Supabase without changing pages.
-import { byStartDate } from "../domain/schedule";
+import { byName } from "../domain/locations";
+import { byNewestChallenge } from "../domain/schedule";
 import type {
-  Artist, ArtistDetail, ChallengeDetail, EventDetail, NavigationItem, Photo, Ref, ScheduledEntry, SiteLinks, Track,
+  Challenge, ChallengeDetail, CommunityEvent, EventDetail, ImageAsset, MapCategory, MapLocation, NavigationItem, Photo,
+  SiteLinks,
 } from "../domain/types";
 import * as files from "./files.server";
 
-type ScheduledFile = Awaited<ReturnType<typeof files.readEvents>>[number];
-type ArtistFile = Awaited<ReturnType<typeof files.readArtists>>[number];
+type EventFile = Awaited<ReturnType<typeof files.readEvents>>[number];
+type ChallengeFile = Awaited<ReturnType<typeof files.readChallenges>>[number];
+type ImageSizes = Awaited<ReturnType<typeof files.readImageSizes>>;
 
-function toEntry(kind: ScheduledEntry["kind"], { slug, fields }: ScheduledFile): ScheduledEntry {
+function findImage(sizes: ImageSizes, id: string, usedIn: string): ImageAsset {
+  const size = sizes[id];
+  if (!size) throw new Error(`Problem in content/${usedIn}:\nNo image named "${id}". Add it with npm run import-image`);
+  return { id, ...size };
+}
+
+function toEvent({ slug, fields }: EventFile, sizes: ImageSizes): CommunityEvent {
   return {
-    kind,
     slug,
     title: fields.title,
     startDate: fields.start_date,
@@ -19,84 +27,80 @@ function toEntry(kind: ScheduledEntry["kind"], { slug, fields }: ScheduledFile):
     time: fields.time,
     location: fields.location,
     summary: fields.summary,
-    placeholder: fields.placeholder,
+    rsvp: fields.rsvp,
+    featured: fields.featured,
+    flyer: fields.flyer ? findImage(sizes, fields.flyer, `events/${slug}.md`) : undefined,
   };
 }
 
-function toArtist({ slug, fields }: ArtistFile): Artist {
-  const { title, genres, skills, collaboration, placeholder } = fields;
-  return { slug, title, genres, skills, collaboration, placeholder };
+function toChallenge({ slug, fields }: ChallengeFile): Challenge {
+  return {
+    slug,
+    title: fields.title,
+    prompt: fields.prompt,
+    order: fields.order,
+    completed: fields.status === "completed",
+    startDate: fields.start_date,
+    endDate: fields.end_date,
+    when: fields.when,
+    length: fields.length,
+  };
 }
 
-function findRef(items: { slug: string; fields: { title: string } }[], slug: string, usedIn: string): Ref {
-  const item = items.find((candidate) => candidate.slug === slug);
-  if (!item) throw new Error(`Problem in content/${usedIn}:\nNothing is named "${slug}"`);
-  return { slug, title: item.fields.title };
-}
-
-export async function getEvents(): Promise<ScheduledEntry[]> {
-  return (await files.readEvents()).map((file) => toEntry("event", file)).sort(byStartDate);
+export async function getEvents(): Promise<CommunityEvent[]> {
+  const [events, sizes] = await Promise.all([files.readEvents(), files.readImageSizes()]);
+  return events.map((file) => toEvent(file, sizes)).sort((a, b) => a.startDate.localeCompare(b.startDate));
 }
 
 export async function getEvent(slug: string): Promise<EventDetail | undefined> {
-  const file = (await files.readEvents()).find((event) => event.slug === slug);
-  return file && { ...toEntry("event", file), bodyHtml: file.bodyHtml, link: file.fields.link };
+  const [events, sizes] = await Promise.all([files.readEvents(), files.readImageSizes()]);
+  const file = events.find((event) => event.slug === slug);
+  return file && { ...toEvent(file, sizes), bodyHtml: file.bodyHtml };
 }
 
-export async function getChallenges(): Promise<ScheduledEntry[]> {
-  return (await files.readChallenges()).map((file) => toEntry("challenge", file)).sort(byStartDate);
+export async function getChallenges(): Promise<Challenge[]> {
+  return (await files.readChallenges()).map(toChallenge).sort(byNewestChallenge);
 }
 
 export async function getChallenge(slug: string): Promise<ChallengeDetail | undefined> {
   const file = (await files.readChallenges()).find((challenge) => challenge.slug === slug);
   return (
-    file && {
-      ...toEntry("challenge", file),
-      bodyHtml: file.bodyHtml,
-      link: file.fields.link,
-      playlist: file.fields.playlist,
-    }
+    file && { ...toChallenge(file), bodyHtml: file.bodyHtml, link: file.fields.link, playlist: file.fields.playlist }
   );
 }
 
-export async function getArtists(): Promise<Artist[]> {
-  return (await files.readArtists()).map(toArtist).sort((a, b) => a.title.localeCompare(b.title));
-}
-
-export async function getArtist(slug: string): Promise<ArtistDetail | undefined> {
-  const file = (await files.readArtists()).find((artist) => artist.slug === slug);
-  return file && { ...toArtist(file), bodyHtml: file.bodyHtml, links: file.fields.links };
-}
-
-export async function getTracks(filter: { artist?: string; challenge?: string } = {}): Promise<Track[]> {
-  const [tracks, artists, challenges] = await Promise.all([
-    files.readTracks(), files.readArtists(), files.readChallenges(),
-  ]);
-  return tracks
-    .map((track) => ({
-      ...track,
-      artists: track.artists.map((slug) => findRef(artists, slug, "tracks.yml")),
-      challenge: track.challenge ? findRef(challenges, track.challenge, "tracks.yml") : undefined,
-    }))
-    .filter((track) => !filter.artist || track.artists.some((artist) => artist.slug === filter.artist))
-    .filter((track) => !filter.challenge || track.challenge?.slug === filter.challenge);
-}
-
 export async function getPhotos(): Promise<Photo[]> {
-  const [photos, events] = await Promise.all([files.readPhotos(), files.readEvents()]);
-  return photos.map((photo) => ({
-    ...photo,
-    event: photo.event ? findRef(events, photo.event, "photos.yml") : undefined,
-  }));
+  const [photos, sizes] = await Promise.all([files.readPhotos(), files.readImageSizes()]);
+  return photos.map((photo) => ({ ...photo, image: findImage(sizes, `photos/${photo.id}`, "photos.yml") }));
+}
+
+/** Everything on the music map. Where each detail came from stays in the file, since visitors don't need it. */
+export async function getMusicMap(): Promise<{ categories: MapCategory[]; locations: MapLocation[] }> {
+  const [categories, { features }] = await Promise.all([files.readMapCategories(), files.readMapLocations()]);
+  const known = new Set(categories.map(({ id }) => id));
+  const ids = new Set<string>();
+  const locations = features.map(({ id, geometry, properties }) => {
+    const problem = (message: string) => new Error(`Problem in content/map/locations.geojson:\n${id}: ${message}`);
+    if (ids.has(id)) throw problem("this id is used twice");
+    ids.add(id);
+    const unknown = properties.categories.find((category) => !known.has(category));
+    if (unknown) throw problem(`no category "${unknown}" in categories.yml`);
+    const { name, categories, address, description, website, approximate } = properties;
+    return { id, name, categories, position: geometry.coordinates, address, description, website, approximate };
+  });
+  return { categories, locations: locations.sort(byName) };
 }
 
 export async function getLinks(): Promise<SiteLinks> {
   const links = await files.readLinks();
   return {
+    joinForm: links.join_form,
     discord: links.discord,
-    newsletter: links.newsletter,
-    mapEmbed: links.map_embed,
-    typeformId: links.typeform_id,
+    meetup: links.meetup,
+    youtube: links.youtube,
+    linktree: links.linktree,
+    mapPage: links.map_page,
+    mapSuggest: links.map_suggest,
   };
 }
 

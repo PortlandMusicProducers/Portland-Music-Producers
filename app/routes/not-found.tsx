@@ -5,9 +5,9 @@ export const meta = () => [{ title: `Page not found | ${site.title}` }, { name: 
 
 export default function NotFound() {
   return (
-    <>
+    <div className="page yellow">
       <h1>Page not found</h1>
-      <p><SiteLink to="/">Go to the homepage</SiteLink></p>
-    </>
+      <p className="lead">This address doesn’t lead anywhere. <SiteLink to="/">Go to the homepage</SiteLink></p>
+    </div>
   );
 }

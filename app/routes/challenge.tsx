@@ -1,33 +1,45 @@
 import { data } from "react-router";
-import { DateRange } from "../components/DateRange";
 import { Html } from "../components/Html";
-import { Placeholder } from "../components/Placeholder";
 import { SiteLink } from "../components/SiteLink";
-import { TrackList } from "../components/TrackList";
-import { getChallenge, getTracks } from "../data/index.server";
+import { useToday } from "../components/Today";
+import { useSiteLinks } from "../components/useSiteLinks";
+import { getChallenge } from "../data/index.server";
+import { challengeState, formatDate } from "../domain/schedule";
 import { pageMeta } from "../site";
 import type { Route } from "./+types/challenge";
 
 export const meta: Route.MetaFunction = ({ params, loaderData }) =>
-  pageMeta(`/challenges/${params.slug}/`, loaderData?.challenge.title, loaderData?.challenge.summary);
+  pageMeta(`/challenges/${params.slug}/`, loaderData?.challenge.title, loaderData?.challenge.prompt);
 
 export async function loader({ params }: Route.LoaderArgs) {
-  const [challenge, tracks] = await Promise.all([getChallenge(params.slug), getTracks({ challenge: params.slug })]);
+  const challenge = await getChallenge(params.slug);
   if (!challenge) throw data(null, { status: 404 });
-  return { challenge, tracks };
+  return { challenge };
 }
 
-export default function Challenge({ loaderData: { challenge, tracks } }: Route.ComponentProps) {
+export default function Challenge({ loaderData: { challenge } }: Route.ComponentProps) {
+  const { discord } = useSiteLinks();
+  const state = challengeState(challenge, useToday());
+  const { startDate, endDate, when, length } = challenge;
+  const timing = startDate && endDate ? `${formatDate(startDate)} to ${formatDate(endDate)}` : when;
+
   return (
-    <>
+    <div className="page pink">
       <h1>{challenge.title}</h1>
-      <Placeholder show={challenge.placeholder} />
-      <p><DateRange entry={challenge} /></p>
+      <p className="prompt">{challenge.prompt}</p>
       <Html html={challenge.bodyHtml} />
-      {challenge.link && <p><a href={challenge.link}>Take part</a></p>}
-      {challenge.playlist && <p><a href={challenge.playlist}>Listen to the playlist</a></p>}
-      {tracks.length > 0 && <><h2>Music from this challenge</h2><TrackList tracks={tracks} /></>}
-      <p><SiteLink to="/challenges/">Challenges</SiteLink> · <SiteLink to="/challenges/archive/">Past challenges</SiteLink></p>
-    </>
+      {(timing || length) && (
+        <dl className="facts">
+          {timing && <div><dt>When</dt><dd>{timing}</dd></div>}
+          {length && <div><dt>Length</dt><dd>{length}</dd></div>}
+        </dl>
+      )}
+      {challenge.playlist && <p><a href={challenge.playlist}>Listen to what people made</a></p>}
+      <p>
+        {state === "past" ? "This one has wrapped, but nothing’s stopping you. " : ""}
+        <a href={challenge.link ?? discord}>{state === "past" ? "Share what you make on Discord" : "Take part on Discord"}</a>
+      </p>
+      <p className="more"><SiteLink to="/challenges/archive/">All past challenges</SiteLink></p>
+    </div>
   );
 }

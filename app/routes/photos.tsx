@@ -1,10 +1,9 @@
-import { Placeholder } from "../components/Placeholder";
-import { SiteLink } from "../components/SiteLink";
+import { Picture } from "../components/Picture";
 import { getPhotos } from "../data/index.server";
 import { pageMeta } from "../site";
 import type { Route } from "./+types/photos";
 
-export const meta: Route.MetaFunction = () => pageMeta("/photos/", "Community photos");
+export const meta: Route.MetaFunction = () => pageMeta("/photos/", "Photos", "Studio meetups, park jams and the people of Portland Music Producers.");
 
 export async function loader() {
   return { photos: await getPhotos() };
@@ -12,20 +11,16 @@ export async function loader() {
 
 export default function Photos({ loaderData: { photos } }: Route.ComponentProps) {
   return (
-    <>
-      <h1>Community photos</h1>
-      <div className="photos">
+    <div className="page yellow">
+      <h1>Photos</h1>
+      <div className="gallery">
         {photos.map((photo, i) => (
-          <figure key={photo.image ?? i}>
-            {photo.image && <img src={`/images/photos/${photo.image}`} alt={photo.alt} loading="lazy" />}
-            <figcaption>
-              <Placeholder show={photo.placeholder} /> {photo.caption}
-              {photo.credit && `. Photo: ${photo.credit}`}
-              {photo.event && <>. <SiteLink to={`/events/${photo.event.slug}/`}>{photo.event.title}</SiteLink></>}
-            </figcaption>
+          <figure key={photo.id} data-tall={photo.image.height > photo.image.width ? "" : undefined}>
+            <Picture image={photo.image} alt={photo.alt} sizes="(max-width: 45rem) 92vw, 60vw" priority={i === 0} />
+            <figcaption>{photo.caption}</figcaption>
           </figure>
         ))}
       </div>
-    </>
+    </div>
   );
 }

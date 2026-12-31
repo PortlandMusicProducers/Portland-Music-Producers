@@ -9,6 +9,7 @@
 | Public pages pre-rendered to HTML | Fast first load, readable by search engines, and works on static hosting |
 | Content in files, for now | Easy to edit and review, with no backend to run |
 | Supabase later | Planned for database, sign-in, storage and realtime |
+| MapLibre with OpenFreeMap | Open source, no key or account, and we control how the map looks. Loaded only on the map page |
 | Three.js and React Three Fiber later | Planned for immersive experiences, loaded only on the pages that use them |
 | GitHub Pages at first | Free and already set up. The build is plain files, so it can move to another host |
 
@@ -16,10 +17,14 @@
 
 | Folder | Holds |
 | --- | --- |
-| `content/` | Events, challenges, artists, music, photos and links |
+| `content/` | Events, challenges, map locations, photos and links |
 | `app/domain/` | Data types and rules, such as whether a challenge is current. No React and no file access |
 | `app/data/` | The only code that fetches data. Reads and validates `content/` |
 | `app/components/` | Reusable pieces of interface |
+| `app/composition/` | Draws freeform artwork from plain data. See [Homepage artwork](composition.md) |
+| `app/compositions/` | The artwork itself: what goes where on each page |
+| `app/map/` | The music map: filters, list, map engine and cartography. See [Music map](map.md) |
+| `app/styles/` | Shared palette and type, inner pages, and the homepage |
 | `app/routes/` | One file per page. Each asks `app/data/` for what it needs and displays it |
 | `public/` | Images and other files served as they are |
 
@@ -55,6 +60,7 @@ For the shared world, keep two kinds of state apart:
 
 - **GitHub Pages limits.** [Published sites can be 1 GB, with a soft limit of 100 GB of traffic a month](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). It is not meant for running a business or handling sensitive transactions. It also tells browsers to cache files for only 10 minutes, which we can't change, so large world assets should live elsewhere.
 - **Supabase free plan.** [Projects pause after a week without activity, and data transfer is limited](https://supabase.com/pricing). Check current limits before relying on it for a public launch.
+- **OpenFreeMap.** It is free and has no uptime guarantee. If it goes down, our markers, list and search still work, without streets behind them. Changing provider means editing the addresses in `app/map/basemap.ts`.
 - **Realtime.** Supabase suits presence, chat and light shared interaction. Fast movement or physics with many people may need a dedicated realtime server. Test this with a small prototype first.
 - **Node versions.** Node 22 support [ends on April 30, 2027](https://github.com/nodejs/Release/blob/main/schedule.json), and [official Node 24 builds need macOS 13.5](https://nodejs.org/en/blog/migrations/v22-to-v24). Development on Monterey will need a plan by then, such as cloud development or a newer computer.
 - **Moderation.** Shared world-building needs reporting, undo and limits from its first version.
@@ -64,7 +70,7 @@ For the shared world, keep two kinds of state apart:
 GitHub Pages currently publishes the files on `main` directly. It can't run our build, so **merging without the steps below would break the live homepage**.
 
 1. Add a GitHub Actions workflow that runs `npm ci` and `npm run check`, then deploys `build/client/`.
-2. Replace the placeholder content.
+2. Confirm the event details are current and the people in the photos are happy to be shown.
 3. In the repository settings, under Pages, change the source from "Deploy from a branch" to "GitHub Actions". Confirm the custom domain is still `www.portlandmusicproducers.com`.
 4. Merge into `main`, then check the homepage, a direct link to an inner page, and the sign-up form.
 

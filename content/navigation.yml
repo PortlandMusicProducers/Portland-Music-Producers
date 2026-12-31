@@ -1,8 +1,4 @@
 - { title: Events, url: /events/ }
 - { title: Challenges, url: /challenges/ }
-- { title: Calendar, url: /calendar/ }
-- { title: Artists, url: /artists/ }
-- { title: Music, url: /music/ }
-- { title: Map, url: /map/ }
+- { title: Music Map, url: /map/ }
 - { title: Photos, url: /photos/ }
-- { title: Join, url: /join/ }

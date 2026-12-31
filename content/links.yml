@@ -1,5 +1,8 @@
-# Site-wide links. While a value is blank, the site shows a labelled placeholder.
-discord:      # Discord invite link (use one that never expires)
-newsletter:   # Newsletter sign-up page
-map_embed:    # Google My Maps: Share > Embed on my site > copy only the src="..." URL
-typeform_id: 01J83S3HPTVKNYT76JJ6THB6DY
+# Links used across the site.
+join_form: https://forms.gle/A3NY7NAkuwtw9tsW8
+discord: https://discord.gg/DZTQtdFtN3
+meetup: https://www.meetup.com/portland-music-producers/events/
+youtube: https://www.youtube.com/@pdxmusicproducers
+linktree: https://linktr.ee/portlandmusicproducers
+map_page: https://www.google.com/maps/d/viewer?mid=15CgFVMf5ptCFOXIqGgOGENt8nCRcEJQ
+map_suggest: https://forms.gle/77RNoE41J6TsBR369

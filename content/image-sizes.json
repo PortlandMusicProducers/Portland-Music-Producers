@@ -1,0 +1,61 @@
+{
+  "flyers/collab-night-backrooms": {
+    "width": 1080,
+    "height": 1350,
+    "widths": [
+      480,
+      960,
+      1080
+    ]
+  },
+  "photos/hallway-group": {
+    "width": 1920,
+    "height": 1444,
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ]
+  },
+  "photos/park-hang": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ]
+  },
+  "photos/park-jam": {
+    "width": 1920,
+    "height": 2880,
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ]
+  },
+  "photos/studio-meetup-february": {
+    "width": 1920,
+    "height": 1446,
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ]
+  },
+  "photos/studio-meetup-october": {
+    "width": 1920,
+    "height": 1303,
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ]
+  }
+}

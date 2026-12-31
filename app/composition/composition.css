@@ -1,0 +1,32 @@
+.anchor { position: relative; }
+.anchor-content { position: relative; z-index: 1; }
+
+.object {
+  position: absolute;
+  left: var(--left); right: var(--right); top: var(--top); bottom: var(--bottom);
+  width: var(--width);
+  rotate: var(--rotate);
+  pointer-events: none;
+}
+.anchor-content ~ .object { z-index: 2; }
+.object > svg, .object > img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 45rem) {
+  .object[data-small="hidden"] { display: none; }
+  .object[data-small="changed"] {
+    left: var(--s-left); right: var(--s-right); top: var(--s-top); bottom: var(--s-bottom);
+    width: var(--s-width);
+    rotate: var(--s-rotate);
+  }
+}
+
+/* Motion follows scrolling, needs no JavaScript, and is skipped where unsupported. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .object[data-behavior] { animation: linear both; animation-timeline: view(); }
+    .object[data-behavior="drift-up"] { animation-name: drift-up; }
+    .object[data-behavior="drift-down"] { animation-name: drift-down; }
+  }
+}
+@keyframes drift-up { from { translate: 0 4rem; } to { translate: 0 -4rem; } }
+@keyframes drift-down { from { translate: 0 -4rem; } to { translate: 0 4rem; } }

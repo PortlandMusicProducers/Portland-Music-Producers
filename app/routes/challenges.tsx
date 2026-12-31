@@ -1,10 +1,11 @@
-import { ScheduleList } from "../components/ScheduleList";
+import { CurrentChallenge } from "../components/CurrentChallenge";
 import { SiteLink } from "../components/SiteLink";
 import { getChallenges } from "../data/index.server";
 import { pageMeta } from "../site";
 import type { Route } from "./+types/challenges";
 
-export const meta: Route.MetaFunction = () => pageMeta("/challenges/", "Music challenges");
+export const meta: Route.MetaFunction = () =>
+  pageMeta("/challenges/", "Music challenges", "Creative prompts that get songs started and finished, from Portland Music Producers.");
 
 export async function loader() {
   return { challenges: await getChallenges() };
@@ -12,13 +13,12 @@ export async function loader() {
 
 export default function Challenges({ loaderData: { challenges } }: Route.ComponentProps) {
   return (
-    <>
+    <div className="page pink">
       <h1>Music challenges</h1>
-      <h2>Current</h2>
-      <ScheduleList entries={challenges} show={["current"]} empty="No challenge is running right now." />
-      <h2>Upcoming</h2>
-      <ScheduleList entries={challenges} show={["upcoming"]} empty="No upcoming challenges have been announced yet." />
-      <p><SiteLink to="/challenges/archive/">Past challenges</SiteLink></p>
-    </>
+      <p className="lead">A prompt, a deadline and other people doing it too. It’s how a lot of our songs get finished.</p>
+      <h2>Current challenge</h2>
+      <CurrentChallenge challenges={challenges} />
+      <p className="more"><SiteLink to="/challenges/archive/">Browse past challenges</SiteLink></p>
+    </div>
   );
 }

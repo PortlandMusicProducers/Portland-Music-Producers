@@ -9,11 +9,10 @@ export default [
   route("challenges/archive", "routes/challenge-archive.tsx"),
   route("challenges/:slug", "routes/challenge.tsx"),
   route("calendar", "routes/calendar.tsx"),
-  route("artists", "routes/artists.tsx"),
-  route("artists/:slug", "routes/artist.tsx"),
-  route("music", "routes/music.tsx"),
   route("map", "routes/map.tsx"),
   route("photos", "routes/photos.tsx"),
   route("join", "routes/join.tsx"),
+  // Our colors, type and components on one page. Only `npm run dev` has it; the finished site never does.
+  ...(process.env.NODE_ENV === "development" ? [route("design-system", "dev/design-system.tsx")] : []),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;

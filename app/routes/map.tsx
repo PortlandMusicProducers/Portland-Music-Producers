@@ -1,23 +1,20 @@
-import { Placeholder } from "../components/Placeholder";
-import { getLinks } from "../data/index.server";
+import { getMusicMap } from "../data/index.server";
+import { MusicMap } from "../map/MusicMap";
 import { pageMeta } from "../site";
 import type { Route } from "./+types/map";
 
-export const meta: Route.MetaFunction = () => pageMeta("/map/", "Portland music map");
+const description = "Venues, open mics, recording studios, instrument shops and record stores around Portland, Oregon.";
 
-export async function loader() {
-  return { mapEmbed: (await getLinks()).mapEmbed };
-}
+export const meta: Route.MetaFunction = () => pageMeta("/map/", "Portland Music Map", description);
 
-export default function Map({ loaderData: { mapEmbed } }: Route.ComponentProps) {
+export const loader = getMusicMap;
+
+export default function MapPage({ loaderData }: Route.ComponentProps) {
   return (
-    <>
-      <h1>Portland music map</h1>
-      {mapEmbed ? (
-        <iframe src={mapEmbed} title="Portland music map" height={600} loading="lazy" />
-      ) : (
-        <p><Placeholder needs="Google My Maps embed link" /></p>
-      )}
-    </>
+    <div className="page mint map-page">
+      <h1>Portland Music Map</h1>
+      <p className="lead">{description}</p>
+      <MusicMap {...loaderData} />
+    </div>
   );
 }

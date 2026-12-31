@@ -2,8 +2,10 @@
 
 The site for [Portland Music Producers](https://www.portlandmusicproducers.com), an inclusive community of music producers uplifting one another. Built with React, TypeScript, Vite and React Router.
 
-- [Product vision](docs/vision.md)
+- [Product vision and roadmap](docs/vision.md)
 - [Architecture and hosting](docs/architecture.md)
+- [Homepage artwork](docs/composition.md)
+- [Music map](docs/map.md)
 - [Performance principles](docs/performance.md)
 
 > **Do not merge this branch into `main` yet.** The live site needs a new publishing setup first. See [Going live](docs/architecture.md#going-live).
@@ -19,12 +21,16 @@ npm run dev      # http://localhost:5173, updates as you edit code
 
 Refresh the browser to see changes to files in `content/`.
 
+While that runs, http://localhost:5173/design-system/ shows every color, text style, icon, button and component on one page. It exists only in development, and `npm run check` fails if any of it reaches the finished site.
+
 | Command | What it does |
 | --- | --- |
-| `npm run check` | Runs everything below except preview. Use before sharing changes. |
+| `npm run check` | Runs the typecheck, tests and build, then checks the finished pages. Use before sharing changes. |
 | `npm run typecheck` | Checks the TypeScript |
 | `npm test` | Runs unit tests |
 | `npm run build` | Writes the finished site to `build/client/` |
+| `npm run import-image` | Prepares a photo or flyer for the site. See [Photos and flyers](#photos-and-flyers) |
+| `npm run export-map-icons` | Saves the map icons as SVG and PNG in `design/map-icons/` |
 | `npm run preview` | Serves the finished build the way GitHub Pages would, at http://localhost:4173 |
 
 If the project folder is in Dropbox, stop Dropbox syncing `node_modules`, which holds thousands of files. Run this again if you ever delete the folder:
@@ -39,23 +45,52 @@ mkdir -p node_modules && xattr -w com.dropbox.ignored 1 node_modules
 | --- | --- |
 | Events | One file per event in `content/events/` |
 | Challenges | One file per challenge in `content/challenges/` |
-| Artists | One file per artist in `content/artists/` |
-| Music catalogue | `content/tracks.yml` |
-| Photos | Add the image to `public/images/photos/`, then list it in `content/photos.yml` |
-| Discord, newsletter, map and sign-up form | `content/links.yml` |
+| Photos | `content/photos.yml`, after importing the image |
+| Music map places | `content/map/locations.geojson`. See [Adding a place](docs/map.md#adding-a-place) |
+| Join form, Discord, Meetup, YouTube, Linktree and Google map | `content/links.yml` |
 | Menu | `content/navigation.yml` |
 
-To add an event, challenge or artist, copy an existing file in the folder and change it. Use lowercase words and hyphens in the file name, such as `january-listening-session.md`.
+To add an event or challenge, copy an existing file in the folder and change it. Use lowercase words and hyphens in the file name, such as `january-listening-session.md`.
 
-- The file name becomes the page address, and tracks and photos use it to refer to the entry. Don't rename a file once it is published.
-- Write dates as `2027-01-20`. `end_date` is only needed when something lasts more than one day.
+- The file name becomes the page address. Don't rename a file once it is published.
+- Write dates as `2027-01-20`. For events, `end_date` is only needed when something lasts more than one day.
 - If a title contains a colon, put quotes around it.
 - Entries move between upcoming, current and past by themselves, based on their dates in Portland.
-- Use the same spelling for a genre or skill each time, so we can add filters later.
-- Get permission before listing an artist or posting photos of people.
 
-The build stops and names the file if something is wrong, such as a bad date or a track by an artist who isn't listed.
+The build stops and names the file if something is wrong, such as a bad date or an unknown field.
 
-## Placeholders
+### Events
 
-Sample entries have `placeholder: true` and are labelled on the site. Remove that line when you add real details, and delete leftover samples before launch. To find them all, search `content/` for `placeholder`.
+Meetup is where people RSVP. Copy each event's details and its own Meetup address (`rsvp`) by hand, because nothing syncs automatically. This includes each Weekly Touchbase. Add `featured: true` to put an event in the large spot.
+
+### Challenges
+
+For a current or upcoming challenge, set `start_date` and `end_date`:
+
+```yaml
+---
+title: "Challenge name"
+prompt: "What to make."
+start_date: 2027-01-20
+end_date: 2027-02-03
+---
+```
+
+It moves to the archive after its last day. `status: completed` is for older challenges with no recorded dates. When nothing is running, the site points people to Discord.
+
+### Photos and flyers
+
+Save the original in `source-material/`, then:
+
+```sh
+npm run import-image -- source-material/photos/IMG_1.jpg photos/park-jam
+```
+
+This makes web-sized copies without location or camera details. List photos in `content/photos.yml`, and use flyers in an event with `flyer: flyers/name`. Only publish photos when the people shown are happy to be on the website.
+
+## Keep private material out
+
+This repository and the website are public.
+
+- `source-material/` holds originals, planning sheets and references. Git ignores it and the build never reads it.
+- Don't add unannounced challenges, internal notes or possible XP values to `content/`, even as drafts. Unknown fields stop the build to help catch this.

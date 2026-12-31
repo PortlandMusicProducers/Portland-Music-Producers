@@ -17,17 +17,22 @@ Speed and fluidity are product requirements.
 - Every page arrives as finished HTML and is readable before JavaScript loads.
 - Each page has its own code bundle. Moving between pages doesn't reload the site.
 - Links start loading the next page on hover, focus or touch.
-- Typeform's script loads only on the Join page.
+- The map engine loads only on the map page, after the page itself. The list of places is already in the HTML.
+- Photos come in several sizes, and those further down the page load as they are needed.
+- One font file, preloaded, provides every weight and width.
+- Scrolling motion is pure CSS and is off for people who prefer less motion.
 
 ## Budgets
 
 | What | Budget | Now | Checked by |
 | --- | --- | --- | --- |
-| Our JavaScript on any page, compressed | 130 KB | 115 KB | `npm run check` |
+| Our JavaScript on any page, compressed | 130 KB | 120 KB | `npm run check` |
 
-Most of that is React and React Router. Raise the budget only as a deliberate decision. Immersive pages will need their own budgets for download size, memory and frame rate, tested on a mid-range phone and the 2015-era iMac.
+The map page then loads its engine separately: about 265 KB, plus a background worker, compressed. That is not counted in this budget.
+
+Most of the JavaScript on every page is React and React Router. Raise the budget only as a deliberate decision. Immersive pages will need their own budgets for download size, memory and frame rate, tested on a mid-range phone and the 2015-era iMac.
 
 ## Next
 
-- The homepage banner is a 390 KB PNG. Replace it with smaller, responsive images once the visual direction is settled.
-- Resize photos before adding them. Automate this if the gallery grows.
+- Add budgets for images and the font once the design settles.
+- Test on a mid-range phone over a slow connection.

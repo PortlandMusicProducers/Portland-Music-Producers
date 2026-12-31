@@ -33,6 +33,12 @@ for (const page of pages) {
 for (const file of ["404.html", ".nojekyll", "CNAME"]) {
   if (!(await exists(file))) problems.push(`${file} is missing`);
 }
+for (const file of await readdir(root, { recursive: true })) {
+  const isText = /\.(html|js|css|data|txt|json)$/.test(file);
+  if (file.includes("design-system") || (isText && (await readFile(path.join(root, file), "utf8")).includes("design-system"))) {
+    problems.push(`${file} contains the design system page, which is for development only`);
+  }
+}
 if (pages.length === 0) problems.push("No pages were built");
 
 console.log(`${pages.length} pages; largest JavaScript load ${(largest / 1024).toFixed(1)} KB gzipped (budget ${budgetKb} KB)`);
