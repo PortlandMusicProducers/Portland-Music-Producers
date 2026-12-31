@@ -65,17 +65,25 @@ For the shared world, keep two kinds of state apart:
 - **Node versions.** Node 22 support [ends on April 30, 2027](https://github.com/nodejs/Release/blob/main/schedule.json), and [official Node 24 builds need macOS 13.5](https://nodejs.org/en/blog/migrations/v22-to-v24). Development on Monterey will need a plan by then, such as cloud development or a newer computer.
 - **Moderation.** Shared world-building needs reporting, undo and limits from its first version.
 
-## Going live
+## Publishing
 
-GitHub Pages currently publishes the files on `main` directly. It can't run our build, so **merging without the steps below would break the live homepage**.
+Pushing to `main` publishes the site. [The workflow](../.github/workflows/website.yml) runs `npm run check` and sends `build/client/` to GitHub Pages. If a check fails, nothing is published and the current site stays up. Pushes to other branches are checked but not published.
 
-1. Add a GitHub Actions workflow that runs `npm ci` and `npm run check`, then deploys `build/client/`.
-2. Confirm the event details are current and the people in the photos are happy to be shown.
-3. In the repository settings, under Pages, change the source from "Deploy from a branch" to "GitHub Actions". Confirm the custom domain is still `www.portlandmusicproducers.com`.
-4. Merge into `main`, then check the homepage, a direct link to an inner page, and the sign-up form.
+In the repository settings, under Pages, the source is "GitHub Actions" and the custom domain is `www.portlandmusicproducers.com`. Keep the `CNAME` file in the repository root too. The build copies it into the finished site, and the rollback below needs it.
 
-To undo it, change the source back to the `main` branch and revert the merge.
+### Undoing a change
 
-Keep the `CNAME` file in the repository root. The build copies it into the finished site.
+- **A recent change broke something:** run `git revert <commit>` on `main` and push. For a merge, use `git revert -m 1 <commit>`.
+- **Faster:** in the Actions tab, open the last good "Website" run on `main` and choose "Re-run all jobs". This works for 30 days after the run. Then revert the change, or the next push will bring it back.
+
+### Going back to the site from before the redesign
+
+The old one-page site is kept on the `previous-site` branch.
+
+1. In the repository settings, under Pages, change the source to "Deploy from a branch".
+2. Choose `previous-site` and `/ (root)`, then save.
+3. Check that the custom domain is still `www.portlandmusicproducers.com` and "Enforce HTTPS" is still on.
+
+To return to the new site, change the source to "GitHub Actions", then run the "Website" workflow on `main` from the Actions tab.
 
 The earlier Jekyll version is saved under the Git tag `jekyll-prototype`.

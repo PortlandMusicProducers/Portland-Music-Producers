@@ -8,7 +8,7 @@ The site for [Portland Music Producers](https://www.portlandmusicproducers.com),
 - [Music map](docs/map.md)
 - [Performance principles](docs/performance.md)
 
-> **Do not merge this branch into `main` yet.** The live site needs a new publishing setup first. See [Going live](docs/architecture.md#going-live).
+> **Pushing to `main` publishes the live site**, once the checks pass. See [Publishing](docs/architecture.md#publishing) for how it works and how to undo a change.
 
 ## Run it on your computer
 
