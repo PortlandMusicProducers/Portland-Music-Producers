@@ -294,7 +294,7 @@ export default function DesignSystem() {
           <CategoryIcon id={id} />, <Marker id={id} size={96} outline={markerSettings.outline} />,
         ])} />
         <Sub>Browser tab icon</Sub>
-        <p className="ds-row"><img src="/favicon.svg" alt="" width="16" height="16" /><img src="/favicon.svg" alt="" width="32" height="32" /><img src="/favicon.svg" alt="" width="96" height="96" /></p>
+        <p className="ds-row"><img src="/favicon.png" alt="" width="16" height="16" /><img src="/favicon.png" alt="" width="32" height="32" /><img src="/favicon.png" alt="" width="96" height="96" /></p>
       </Section>
 
       <Section id="buttons" title="Buttons and links" intro="Hover over each one, or press Tab to see its focus ring.">

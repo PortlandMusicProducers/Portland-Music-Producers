@@ -69,6 +69,10 @@ a:hover { text-decoration-thickness: 0.18em; }
   background: var(--yellow);
 }
 .wordmark { font-weight: 900; font-stretch: 118%; font-size: 1.05rem; line-height: 0.92; letter-spacing: -0.02em; text-decoration: none; }
+.logo-switch { flex: none; margin: -0.35rem 0; padding: 0; border: 0; background: none; cursor: pointer; transition: rotate 0.15s; }
+.logo-switch img { width: 4.5rem; height: 4.5rem; }
+.logo-switch:hover { rotate: -6deg; }
+.logo-switch + .wordmark { margin-left: calc(clamp(1rem, 3vw, 2.5rem) * -1 + 0.75rem); }
 .site-header nav { margin-left: auto; }
 .site-header ul { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 2.4vw, 2rem); margin: 0; padding: 0; list-style: none; font-weight: 700; }
 .site-header li a { display: block; padding: 0.7rem 0; text-decoration: none; }
@@ -76,8 +80,8 @@ a:hover { text-decoration-thickness: 0.18em; }
 
 .site-footer {
   display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 2rem clamp(2rem, 6vw, 6rem);
+  grid-template-columns: 1fr auto auto auto;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
   padding: 4rem var(--gutter) 2rem;
   background: var(--ink);
   color: var(--paper);
@@ -85,16 +89,30 @@ a:hover { text-decoration-thickness: 0.18em; }
 .site-footer .wordmark { font-size: clamp(2rem, 5vw, 4rem); }
 .site-footer ul { margin: 0; padding: 0; list-style: none; font-weight: 600; }
 .site-footer li a { display: block; padding: 0.45rem 0; }
+.partner { display: grid; gap: 0.75rem; width: 10rem; font-weight: 600; line-height: 1.25; }
 .site-footer p { grid-column: 1 / -1; font-size: 0.9375rem; }
 .site-footer :focus-visible { outline-color: var(--paper); box-shadow: none; }
 
 .skip-link { position: absolute; left: -999rem; z-index: 10; padding: 1rem; background: var(--ink); color: var(--paper); }
 .skip-link:focus { left: 0; }
 
-@media (max-width: 45rem) {
-  .site-header { flex-wrap: wrap; justify-content: space-between; padding-bottom: 0.25rem; }
+/* The menu moves to its own line once the logo, menu and button can't share one. */
+@media (max-width: 58rem) {
+  .site-header { flex-wrap: wrap; padding-bottom: 0.25rem; }
+  .site-header > .button { margin-left: auto; }
   .site-header nav { order: 3; width: 100%; margin: 0; }
+}
+@media (max-width: 45rem) {
+  .site-header { column-gap: 0.75rem; }
   .site-header ul { justify-content: space-between; gap: 0 0.75rem; }
+  .site-header > .button { padding-inline: 0.8em; font-size: 0.9375rem; }
+  .logo-switch img { width: 3.25rem; height: 3.25rem; }
+  .logo-switch + .wordmark { margin-left: -0.15rem; }
   .site-footer { grid-template-columns: 1fr 1fr; }
   .site-footer .wordmark { grid-column: 1 / -1; }
+  .partner { grid-column: 1 / -1; grid-template-columns: 7rem minmax(0, 12rem); align-items: center; gap: 1rem; width: auto; }
+}
+@media (max-width: 24rem) {
+  .site-header > .button { width: min-content; }
+  .site-header ul { column-gap: 0.5rem; font-size: clamp(0.875rem, 4.2vw, 1rem); }
 }

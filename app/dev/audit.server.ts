@@ -32,7 +32,7 @@ export async function auditSource(): Promise<Audit> {
   const useToken = (name: string, use: Use) => (audit.tokenUses[name] ??= []).push(use);
 
   const names = (await readdir("app", { recursive: true })).filter((name) => /\.(css|tsx?)$/.test(name) && !/^dev\/|\.test\./.test(name));
-  const files = [...names.sort().map((name) => `app/${name}`), "public/favicon.svg"];
+  const files = [...names.sort().map((name) => `app/${name}`), "public/images/logo-tree.svg"];
   const texts = await Promise.all(files.map((file) => readFile(file, "utf8")));
 
   files.forEach((file, i) => {

@@ -57,6 +57,8 @@ export type SiteLinks = {
   meetup: string;
   youtube: string;
   linktree: string;
+  /** Our partner, credited in the footer. */
+  musicportland: string;
   mapPage: string;
   mapSuggest: string;
 };

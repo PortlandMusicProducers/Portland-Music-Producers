@@ -113,6 +113,7 @@ export async function getLinks(): Promise<SiteLinks> {
     meetup: links.meetup,
     youtube: links.youtube,
     linktree: links.linktree,
+    musicportland: links.musicportland,
     mapPage: links.map_page,
     mapSuggest: links.map_suggest,
   };

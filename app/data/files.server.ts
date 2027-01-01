@@ -72,6 +72,7 @@ const links = z.strictObject({
   meetup: webUrl,
   youtube: webUrl,
   linktree: webUrl,
+  musicportland: webUrl,
   map_page: webUrl,
   map_suggest: webUrl,
 });

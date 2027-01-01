@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { isRouteErrorResponse, Links, Meta, NavLink, Outlet, Scripts, ScrollRestoration } from "react-router";
 import type { Route } from "./+types/root";
 import { JoinLink } from "./components/JoinLink";
+import { LogoSwitch } from "./components/LogoSwitch";
 import { SiteLink } from "./components/SiteLink";
 import { TodayProvider } from "./components/Today";
 import { getLinks, getNavigation } from "./data/index.server";
@@ -13,7 +14,9 @@ import "./styles/pages.css";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preload", href: font, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+  { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "96x96" },
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+  { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
 ];
 
 export async function loader() {
@@ -45,6 +48,7 @@ function Shell({ loaderData, children }: { loaderData: Route.ComponentProps["loa
     <TodayProvider buildDate={buildDate}>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
+        <LogoSwitch />
         <SiteLink to="/" className="wordmark">Portland <br />Music <br />Producers</SiteLink>
         <nav aria-label="Main">
           <ul>
@@ -69,6 +73,10 @@ function Shell({ loaderData, children }: { loaderData: Route.ComponentProps["loa
           <li><a href={siteLinks.youtube}>YouTube</a></li>
           <li><a href={siteLinks.linktree}>Linktree</a></li>
         </ul>
+        <a className="partner" href={siteLinks.musicportland}>
+          <img src="/images/musicportland.webp" alt="MusicPortland Amplify Network" width="480" height="461" loading="lazy" />
+          <span>Proud partner of MusicPortland</span>
+        </a>
         <p>&copy; {buildDate.slice(0, 4)} {site.title}</p>
       </footer>
     </TodayProvider>
