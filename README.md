@@ -76,7 +76,13 @@ end_date: 2027-02-03
 ---
 ```
 
-It moves to the archive after its last day. `status: completed` is for older challenges with no recorded dates. When nothing is running, the site points people to Discord.
+It appears on the challenge calendar at the right place and length, and moves to the archive after its last day. `status: completed` is for older challenges with no recorded dates. When nothing is running, the site points people to Discord.
+
+The calendar also shows made-up challenges from `content/example-challenges.yml`, labelled as examples. They only fill it out while we design it. Replace the list with `[]` to remove them all.
+
+The calendar has three styles to choose between, switched at its top. To link to one, add `?view=calendar` (month on top) or `?view=calendar-side` (month on side). The timeline is the default.
+
+To see the site on another day while developing, add a date to the address: http://localhost:5173/challenges/?today=2027-05-18
 
 ### Photos and flyers
 

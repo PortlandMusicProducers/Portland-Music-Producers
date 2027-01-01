@@ -3,7 +3,7 @@
 import { byName } from "../domain/locations";
 import { byNewestChallenge } from "../domain/schedule";
 import type {
-  Challenge, ChallengeDetail, CommunityEvent, EventDetail, ImageAsset, MapCategory, MapLocation, NavigationItem, Photo,
+  CalendarChallenge, Challenge, ChallengeDetail, CommunityEvent, EventDetail, ImageAsset, MapCategory, MapLocation, NavigationItem, Photo,
   SiteLinks,
 } from "../domain/types";
 import * as files from "./files.server";
@@ -67,6 +67,20 @@ export async function getChallenge(slug: string): Promise<ChallengeDetail | unde
   return (
     file && { ...toChallenge(file), bodyHtml: file.bodyHtml, link: file.fields.link, playlist: file.fields.playlist }
   );
+}
+
+/** Every challenge that touches the year, real or example, in date order. */
+export async function getChallengeCalendar(year: number): Promise<CalendarChallenge[]> {
+  const [challenges, examples] = await Promise.all([getChallenges(), files.readExampleChallenges()]);
+  const real = challenges.flatMap(({ slug, title, prompt, startDate, endDate }) =>
+    startDate && endDate ? [{ slug, title, prompt, startDate, endDate, example: false }] : [],
+  );
+  const madeUp = examples.map(({ id, title, prompt, start_date, end_date }) =>
+    ({ slug: `example-${id}`, title, prompt, startDate: start_date, endDate: end_date, example: true }),
+  );
+  return [...real, ...madeUp]
+    .filter(({ startDate, endDate }) => startDate <= `${year}-12-31` && endDate >= `${year}-01-01`)
+    .sort((a, b) => a.startDate.localeCompare(b.startDate) || a.slug.localeCompare(b.slug));
 }
 
 export async function getPhotos(): Promise<Photo[]> {

@@ -23,6 +23,7 @@
 | `app/components/` | Reusable pieces of interface |
 | `app/composition/` | Draws freeform artwork from plain data. See [Homepage artwork](composition.md) |
 | `app/compositions/` | The artwork itself: what goes where on each page |
+| `app/challenge-calendar/` | The year of challenges. `layout.ts` places blocks from their dates, `looks.ts` picks their colors and shapes |
 | `app/map/` | The music map: filters, list, map engine and cartography. See [Music map](map.md) |
 | `app/styles/` | Shared palette and type, inner pages, and the homepage |
 | `app/routes/` | One file per page. Each asks `app/data/` for what it needs and displays it |

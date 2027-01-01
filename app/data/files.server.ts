@@ -50,6 +50,14 @@ const challenge = z.strictObject({
   error: "end_date is before start_date",
 });
 
+const exampleChallenge = z.strictObject({
+  id: slug,
+  title: text,
+  prompt: text,
+  start_date: date,
+  end_date: date,
+}).refine((value) => value.end_date >= value.start_date, { path: ["end_date"], error: "end_date is before start_date" });
+
 const photo = z.strictObject({ id: slug, alt: text, caption: text });
 
 const imageSizes = z.record(imageId, z.object({
@@ -137,6 +145,7 @@ async function readFolder<T extends z.ZodType>(schema: T, folder: string) {
 
 export const readEvents = () => readFolder(event, "events");
 export const readChallenges = () => readFolder(challenge, "challenges");
+export const readExampleChallenges = () => readYaml(z.array(exampleChallenge), "example-challenges.yml");
 export const readMapCategories = () => readYaml(mapCategories, "map/categories.yml");
 // JSON is valid YAML, so the same reader and error messages work.
 export const readMapLocations = () => readYaml(mapLocations, "map/locations.geojson");

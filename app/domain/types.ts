@@ -38,6 +38,17 @@ export type Challenge = {
 };
 export type ChallengeDetail = Challenge & { bodyHtml: string; link?: string; playlist?: string };
 
+/** A challenge with dates, as shown in the year's challenge calendar. */
+export type CalendarChallenge = {
+  slug: string;
+  title: string;
+  prompt: string;
+  startDate: DateString;
+  endDate: DateString;
+  /** Made up to fill out the prototype. Never scheduled, and has no page of its own. */
+  example: boolean;
+};
+
 export type Photo = { id: string; alt: string; caption: string; image: ImageAsset };
 
 export type SiteLinks = {
