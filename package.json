@@ -13,7 +13,8 @@
     "test": "vitest run",
     "check": "npm run typecheck && npm test && npm run build && node scripts/check-build.mjs",
     "import-image": "node scripts/import-image.mjs",
-    "export-map-icons": "node scripts/export-map-icons.mjs"
+    "export-map-icons": "node scripts/export-map-icons.mjs",
+    "export-map-preview": "node scripts/export-map-preview.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.2",

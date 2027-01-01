@@ -3,8 +3,8 @@
 import { byName } from "../domain/locations";
 import { byNewestChallenge } from "../domain/schedule";
 import type {
-  CalendarChallenge, Challenge, ChallengeDetail, CommunityEvent, EventDetail, ImageAsset, MapCategory, MapLocation, NavigationItem, Photo,
-  SiteLinks,
+  CalendarChallenge, Challenge, ChallengeDetail, CommunityEvent, EventDetail, ImageAsset, MapCategory, MapLocation, MapPreviewImages,
+  NavigationItem, Photo, SiteLinks,
 } from "../domain/types";
 import * as files from "./files.server";
 
@@ -86,6 +86,17 @@ export async function getChallengeCalendar(year: number): Promise<CalendarChalle
 export async function getPhotos(): Promise<Photo[]> {
   const [photos, sizes] = await Promise.all([files.readPhotos(), files.readImageSizes()]);
   return photos.map((photo) => ({ ...photo, image: findImage(sizes, `photos/${photo.id}`, "photos.yml") }));
+}
+
+/** Pictures of the music map, made by `npm run export-map-preview`. */
+export async function getMapPreview(): Promise<MapPreviewImages> {
+  const sizes = await files.readImageSizes();
+  const picture = (id: string): ImageAsset => {
+    const size = sizes[id];
+    if (!size) throw new Error(`No picture named "${id}". Make it with npm run export-map-preview`);
+    return { id, ...size };
+  };
+  return { wide: picture("map/preview-wide"), tall: picture("map/preview-tall") };
 }
 
 /** Everything on the music map. Where each detail came from stays in the file, since visitors don't need it. */

@@ -3,8 +3,11 @@
 /** A calendar date such as "2027-01-20". */
 export type DateString = string;
 
-/** An image made by `npm run import-image`, available at several widths. */
+/** An image made by `npm run import-image` or `npm run export-map-preview`, available at several widths. */
 export type ImageAsset = { id: string; width: number; height: number; widths: number[] };
+
+/** Pictures of the music map for the homepage: one for wide screens and one for phones. */
+export type MapPreviewImages = { wide: ImageAsset; tall: ImageAsset };
 
 export type CommunityEvent = {
   slug: string;

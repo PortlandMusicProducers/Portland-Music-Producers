@@ -3,13 +3,14 @@ import { CurrentChallenge } from "../components/CurrentChallenge";
 import { EventList } from "../components/EventList";
 import { EventPoster } from "../components/EventPoster";
 import { JoinLink } from "../components/JoinLink";
+import { MapPreview } from "../components/MapPreview";
 import { Picture } from "../components/Picture";
 import { SiteLink } from "../components/SiteLink";
 import { useToday } from "../components/Today";
 import { useSiteLinks } from "../components/useSiteLinks";
 import { Anchor, Scene } from "../composition/Anchor";
 import { homeComposition } from "../compositions/home";
-import { getChallenges, getEvents, getPhotos } from "../data/index.server";
+import { getChallenges, getEvents, getMapPreview, getPhotos } from "../data/index.server";
 import { challengeState, formatDate, headlineEvent, upcomingEvents } from "../domain/schedule";
 import { pageMeta } from "../site";
 import "../styles/home.css";
@@ -18,11 +19,11 @@ import type { Route } from "./+types/home";
 export const meta: Route.MetaFunction = () => pageMeta("/");
 
 export async function loader() {
-  const [events, challenges, photos] = await Promise.all([getEvents(), getChallenges(), getPhotos()]);
-  return { events, challenges, photos };
+  const [events, challenges, photos, mapPreview] = await Promise.all([getEvents(), getChallenges(), getPhotos(), getMapPreview()]);
+  return { events, challenges, photos, mapPreview };
 }
 
-export default function Home({ loaderData: { events, challenges, photos } }: Route.ComponentProps) {
+export default function Home({ loaderData: { events, challenges, photos, mapPreview } }: Route.ComponentProps) {
   const today = useToday();
   const { meetup } = useSiteLinks();
   const headline = headlineEvent(events, today);
@@ -87,7 +88,7 @@ export default function Home({ loaderData: { events, challenges, photos } }: Rou
       <Anchor id="map" as="section" className="band map" labelledBy="map-title">
         <h2 id="map-title">Portland Music Map</h2>
         <p className="lead">Venues, open mics, recording studios, instrument shops and record stores, all in one place.</p>
-        <SiteLink to="/map/" className="map-poster"><span className="button">Explore the map</span></SiteLink>
+        <MapPreview {...mapPreview} />
       </Anchor>
 
       <Anchor id="join" as="section" className="join" labelledBy="join-title">

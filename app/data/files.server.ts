@@ -60,7 +60,7 @@ const exampleChallenge = z.strictObject({
 
 const photo = z.strictObject({ id: slug, alt: text, caption: text });
 
-const imageSizes = z.record(imageId, z.object({
+const imageSizes = z.record(z.union([imageId, z.string().regex(/^map\/preview-(wide|tall)$/)]), z.object({
   width: z.number(),
   height: z.number(),
   widths: z.array(z.number()).min(1),

@@ -86,7 +86,7 @@ function markerAt(map: MapLibreMap, point: Point): string | undefined {
 }
 
 /** Drawn at three times its size, so it stays sharp on phones and when enlarged. */
-async function addMarkerImage(map: MapLibreMap, categoryId: string) {
+export async function addMarkerImage(map: MapLibreMap, categoryId: string) {
   const { diameter, outline } = markerSettings;
   const sharpness = 3;
   const image = new Image();

@@ -46,7 +46,7 @@ mkdir -p node_modules && xattr -w com.dropbox.ignored 1 node_modules
 | Events | One file per event in `content/events/` |
 | Challenges | One file per challenge in `content/challenges/` |
 | Photos | `content/photos.yml`, after importing the image |
-| Music map places | `content/map/locations.geojson`. See [Adding a place](docs/map.md#adding-a-place) |
+| Music map places | `content/map/locations.geojson`. See [Adding a place](docs/map.md#adding-a-place), then run `npm run export-map-preview` to update the homepage picture |
 | Join form, Discord, Meetup, YouTube, Linktree and Google map | `content/links.yml` |
 | Menu | `content/navigation.yml` |
 
