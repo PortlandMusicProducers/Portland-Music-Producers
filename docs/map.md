@@ -73,6 +73,16 @@ OpenStreetMap data is under the [Open Database License](https://www.openstreetma
 
 Start with the `look` colors at the top of `basemap.ts`. Below them, each layer can change its width, pattern, zoom range or order. Labels can use only fonts that [OpenFreeMap](https://openfreemap.org) serves. Check that labels and markers stay readable zoomed out, zoomed in, and over water.
 
+### Updating the homepage picture
+
+The homepage shows a picture of the map, so visitors don't download the map itself until they open it. After changing places, markers or the basemap, take a new one:
+
+```sh
+npm run export-map-preview
+```
+
+It needs Google Chrome and an internet connection, and takes about 15 seconds. It draws the map from the same code as `/map/`, and saves a wide picture and a closer one for phones in `public/images/map/`. Look at both, then commit them with your change. The area and zoom shown are at the top of `scripts/export-map-preview.mjs`. Keep the map credits beside the picture, because its data requires them.
+
 ### Icons
 
 Icons are drawn in `app/map/categoryStyles.ts`, and the map, filters, list and details all use them from there. `npm run export-map-icons` saves each one as a 128 by 128 SVG and transparent PNG in `design/map-icons/`. Run it again after changing an icon, its color or the outline.

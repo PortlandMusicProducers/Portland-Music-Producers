@@ -1,0 +1,33 @@
+# Made-up challenges that fill out the 2027 challenge calendar while we design it.
+# None of these are scheduled. Each one is labelled as an example on the site, and they
+# only appear in the calendar. Real challenges go in content/challenges/ with dates.
+# To remove the examples, replace everything below with [].
+- { id: first-bounce, title: First Bounce, start_date: 2027-01-01, end_date: 2027-01-01, prompt: "Export something before midnight. Anything. One file counts." }
+- { id: three-chords-and-a-raincoat, title: Three Chords and a Raincoat, start_date: 2027-01-04, end_date: 2027-01-10, prompt: "Write a rainy-day song with three chords and one real recording of the weather." }
+- { id: the-long-winter-record, title: The Long Winter Record, start_date: 2027-01-11, end_date: 2027-02-21, prompt: "Make a five-song record about one place. Bring a rough version of a new song each week." }
+- { id: seven-foot-ceiling, title: Seven-Foot Ceiling, start_date: 2027-01-23, end_date: 2027-01-23, prompt: "Arrange a track for the smallest, sweatiest basement show you can imagine." }
+- { id: dear-drum-machine, title: Dear Drum Machine, start_date: 2027-02-08, end_date: 2027-02-14, prompt: "Write a love song addressed to a piece of gear." }
+- { id: b-side-weekend, title: B-Side Weekend, start_date: 2027-02-27, end_date: 2027-02-28, prompt: "Make the strange sibling of a song you’ve already finished." }
+- { id: bridge-city, title: Bridge City, start_date: 2027-03-01, end_date: 2027-03-14, prompt: "Pick a Portland bridge. Write a song where the bridge is the best part." }
+- { id: pi-loop, title: Pi Loop, start_date: 2027-03-14, end_date: 2027-03-14, prompt: "Build a loop that lasts exactly 3.14 seconds and never gets annoying." }
+- { id: soft-drop, title: Soft Drop, start_date: 2027-03-22, end_date: 2027-04-04, prompt: "Build to a huge drop, then make it land like a cherry blossom." }
+- { id: wrong-birthday, title: Wrong Birthday, start_date: 2027-04-01, end_date: 2027-04-01, prompt: "Write a birthday song in the genre least suited to birthdays." }
+- { id: tiny-opera, title: Tiny Opera, start_date: 2027-04-12, end_date: 2027-04-25, prompt: "Three voices, ninety seconds and one ridiculous argument." }
+- { id: cassette-week, title: Cassette Week, start_date: 2027-05-03, end_date: 2027-05-09, prompt: "Every sound has to pass through a cassette at least once." }
+- { id: night-bus, title: Night Bus, start_date: 2027-05-10, end_date: 2027-06-06, prompt: "Score a bus ride after midnight, stop by stop. Add a new stop each week." }
+- { id: better-doorbell, title: Better Doorbell, start_date: 2027-05-22, end_date: 2027-05-22, prompt: "Compose a doorbell you’d be glad to hear." }
+- { id: imaginary-parade, title: Imaginary Parade, start_date: 2027-06-07, end_date: 2027-06-13, prompt: "Write a march for a parade float that doesn’t exist yet." }
+- { id: solstice-drone, title: Solstice Drone, start_date: 2027-06-21, end_date: 2027-06-21, prompt: "Hold one chord for ten minutes and keep it interesting." }
+- { id: garage-band-summer, title: Garage Band Summer, start_date: 2027-06-28, end_date: 2027-08-22, prompt: "Form a band. Write three songs. Play one show, even if it’s in a driveway." }
+- { id: one-hundred-and-two, title: 102 Degrees, start_date: 2027-07-12, end_date: 2027-07-18, prompt: "Make a track that sounds like the hottest day of the year." }
+- { id: ice-cream-truck, title: Ice Cream Truck, start_date: 2027-07-24, end_date: 2027-07-25, prompt: "Give the neighborhood ice cream truck a better tune." }
+- { id: deep-end, title: Deep End, start_date: 2027-08-02, end_date: 2027-08-08, prompt: "Mix half a song as if it’s underwater. Then come up for air." }
+- { id: shooting-stars, title: Shooting Stars, start_date: 2027-08-12, end_date: 2027-08-12, prompt: "Scatter tiny, bright sounds across a very quiet minute." }
+- { id: the-one-you-quit, title: The One You Quit, start_date: 2027-09-06, end_date: 2027-09-19, prompt: "Write for the instrument you gave up in school." }
+- { id: half-light, title: Half Light, start_date: 2027-09-22, end_date: 2027-09-22, prompt: "For the equinox: a song that’s exactly half loud and half quiet." }
+- { id: ghost-notes, title: Ghost Notes, start_date: 2027-10-04, end_date: 2027-10-17, prompt: "Build a groove out of the notes you can barely hear." }
+- { id: haunted-house, title: Haunted House, start_date: 2027-10-18, end_date: 2027-10-31, prompt: "Everyone scores one room. On Halloween we walk through the whole house." }
+- { id: thirty-hooks, title: Thirty Hooks, start_date: 2027-11-01, end_date: 2027-11-30, prompt: "One hook a day for a month. Most will be bad. Some won’t." }
+- { id: leftovers, title: Leftovers, start_date: 2027-11-26, end_date: 2027-11-28, prompt: "Cook up a track from takes you recorded this year and never used." }
+- { id: roll-credits, title: Roll Credits, start_date: 2027-12-06, end_date: 2027-12-19, prompt: "Write the song that plays over the closing credits of your year." }
+- { id: last-bounce, title: Last Bounce, start_date: 2027-12-31, end_date: 2027-12-31, prompt: "Open the first thing you exported this year. Answer it." }

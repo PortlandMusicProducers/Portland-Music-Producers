@@ -40,17 +40,15 @@
 .wall a { text-decoration: none; }
 .wall a:hover { background: var(--ink); color: var(--pink); }
 
-.map { background: var(--mint); }
-.map h2 { max-width: 8ch; }
-.map-poster {
-  display: grid; place-items: center; height: clamp(24rem, 70vh, 44rem);
-  background:
-    linear-gradient(118deg, transparent 46%, var(--blue) 46% 52%, transparent 52%),
-    repeating-linear-gradient(0deg, transparent 0 3.6rem, var(--mint) 3.6rem 4rem),
-    repeating-linear-gradient(90deg, transparent 0 5.6rem, var(--mint) 5.6rem 6rem),
-    var(--paper);
-}
+.map { padding-block: clamp(3.5rem, 6vw, 6rem); background: var(--mint); }
+.map > .anchor-content > h2 + .lead { max-width: 46ch; margin-top: clamp(1rem, 1.6vw, 1.5rem); }
+.map > .anchor-content > .map-preview { margin-top: clamp(1.5rem, 2.6vw, 2.5rem); }
+.map-preview { position: relative; border: 3px solid var(--ink); background: var(--paper); }
+.map-poster { display: block; }
+.map-poster img { width: 100%; }
+.map-poster .button { position: absolute; left: clamp(0.75rem, 2vw, 2rem); bottom: clamp(2.5rem, 5vw, 5rem); }
 .map-poster:hover .button { background: var(--red); color: var(--ink); }
+.map-credit { position: absolute; right: 0; bottom: 0; max-width: none; padding: 0.1rem 0.5rem; background: var(--paper); font-size: 0.75rem; font-weight: 500; line-height: 1.5; }
 
 .join { overflow: clip; background: var(--red); }
 .join-photo { width: 100%; max-height: 52rem; object-fit: cover; object-position: 50% 78%; }
@@ -67,7 +65,12 @@
 }
 @keyframes pluck { from { transform: scaleY(1.25); } to { transform: none; } }
 
+/* Keeps the heading clear of the stripes beside it. */
+@media (max-width: 52rem) {
+  .map h2 { max-width: 10ch; }
+}
 @media (max-width: 45rem) {
+  .map-poster .button { bottom: 2.25rem; padding: 0.75em 0.9em; font-size: 1rem; }
   .hero > .anchor-content { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; min-height: 0; padding-bottom: 7rem; }
   .hero h1 { font-size: clamp(4rem, 23vw, 10rem); }
   .hero-words { padding-right: var(--gutter); }

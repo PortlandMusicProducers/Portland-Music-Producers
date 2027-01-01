@@ -3,8 +3,11 @@
 /** A calendar date such as "2027-01-20". */
 export type DateString = string;
 
-/** An image made by `npm run import-image`, available at several widths. */
+/** An image made by `npm run import-image` or `npm run export-map-preview`, available at several widths. */
 export type ImageAsset = { id: string; width: number; height: number; widths: number[] };
+
+/** Pictures of the music map for the homepage: one for wide screens and one for phones. */
+export type MapPreviewImages = { wide: ImageAsset; tall: ImageAsset };
 
 export type CommunityEvent = {
   slug: string;
@@ -38,6 +41,17 @@ export type Challenge = {
 };
 export type ChallengeDetail = Challenge & { bodyHtml: string; link?: string; playlist?: string };
 
+/** A challenge with dates, as shown in the year's challenge calendar. */
+export type CalendarChallenge = {
+  slug: string;
+  title: string;
+  prompt: string;
+  startDate: DateString;
+  endDate: DateString;
+  /** Made up to fill out the prototype. Never scheduled, and has no page of its own. */
+  example: boolean;
+};
+
 export type Photo = { id: string; alt: string; caption: string; image: ImageAsset };
 
 export type SiteLinks = {
@@ -46,6 +60,8 @@ export type SiteLinks = {
   meetup: string;
   youtube: string;
   linktree: string;
+  /** Our partner, credited in the footer. */
+  musicportland: string;
   mapPage: string;
   mapSuggest: string;
 };

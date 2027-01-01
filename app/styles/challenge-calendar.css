@@ -1,0 +1,170 @@
+/* The challenges page: a year of challenges as colored blocks on a timeline. */
+.challenges-top { min-height: 0; padding-bottom: clamp(2.5rem, 5vw, 5rem); }
+.challenges-top > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.challenges-top h2 { margin-bottom: 0.75rem; font-size: 1.5rem; font-stretch: 100%; }
+.challenges-top section .lead { font-size: 1.1875rem; }
+
+.calendar-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  padding: clamp(3rem, 7vw, 6rem) var(--gutter) clamp(1.5rem, 3vw, 2.5rem);
+}
+.calendar-intro p + p { margin-top: 0.6rem; }
+.calendar-now { font-size: 1.25rem; font-weight: 550; }
+.calendar-now button { padding: 0.2rem 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 850; text-align: left; text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.18em; cursor: pointer; }
+.calendar-now button:hover { text-decoration-thickness: 0.18em; }
+.calendar-key i { display: inline-block; width: 2.25em; height: 1em; margin-right: 0.25em; border: 2px dashed var(--ink); background: var(--mint); vertical-align: -0.1em; }
+
+/* Stays in reach while scrolling through the year. */
+.calendar-bar { position: sticky; top: 0; z-index: 3; }
+.view-switch { display: flex; padding: 0 var(--gutter); background: var(--pink); }
+.view-switch button { min-height: 2.75rem; padding: 0 1.1rem; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 750; cursor: pointer; }
+.view-switch button:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+.view-switch [aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.view-switch :focus-visible { outline-offset: -5px; box-shadow: none; }
+.month-jump { display: flex; padding: 0 calc(var(--gutter) - 0.5rem); background: var(--ink); color: var(--paper); font-weight: 750; }
+.month-jump a { flex: 1; min-width: 0; padding: 0.7rem 0; text-align: center; text-decoration: none; }
+.month-jump a:hover { background: var(--paper); color: var(--ink); }
+.month-jump [aria-current] { background: var(--yellow); color: var(--ink); }
+.month-jump .jump-today { flex: 0 0 auto; margin-left: 0.5rem; padding-inline: 0.9rem; background: var(--red); color: var(--ink); }
+.month-jump :focus-visible { outline-color: var(--yellow); outline-offset: -3px; box-shadow: none; }
+
+/* A month. The one we're in turns the lights down so its colors glow. */
+.month { --line: var(--ink); --ground: var(--paper); padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter) clamp(1rem, 2vw, 2rem); scroll-margin-top: 4.65rem; background: var(--ground); color: var(--line); }
+.month[data-now] { --line: var(--paper); --ground: var(--ink); padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.month:last-of-type { padding-bottom: clamp(3rem, 7vw, 6rem); }
+.month-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: clamp(1.1rem, 2.8vw, 2.5rem); }
+.month-head h3 { font-size: clamp(3.25rem, 11vw, 9.5rem); font-stretch: var(--stretch); line-height: 0.82; letter-spacing: -0.04em; }
+.month-head p { padding: 0.35em 0.6em; background: var(--red); color: var(--ink); font-size: 1.125rem; font-weight: 800; }
+
+/* Type is sized from the width of a day, which is what lets layout.ts know what fits. */
+.strip-frame { container-type: inline-size; }
+.strip { position: relative; font-size: min(calc(100cqi / var(--days) * var(--type)), 1.6rem); padding: 3.1rem 0 0.5rem; }
+.strip-days { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); }
+.strip-days > div { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; padding-top: 0.3rem; border-left: 1px solid color-mix(in srgb, var(--line) 16%, transparent); line-height: 1.15; }
+.strip-days > [data-week] { border-left: 3px solid var(--line); }
+.strip-days > [data-weekend] { background: color-mix(in srgb, var(--line) 8%, transparent); }
+.strip-days span { font-size: 0.75rem; font-weight: 500; }
+.strip-days b { padding: 0 0.15em; font-size: clamp(0.8125rem, 1.3vw, 1.125rem); font-weight: 800; font-stretch: 88%; }
+.strip-days > [data-today] { background: var(--red); color: var(--ink); }
+.playhead { position: absolute; top: 3.1rem; bottom: 0; z-index: 1; width: 5px; margin-left: -2.5px; border: 1px solid var(--ink); background: var(--paper); pointer-events: none; }
+
+.strip-blocks { position: relative; height: calc(var(--rows) * var(--row)); margin: 0; padding: 0; list-style: none; }
+.block {
+  position: absolute;
+  top: calc(var(--top) * var(--row));
+  display: flex;
+  height: calc(var(--height) * var(--row));
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--line);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* Hides the grid lines behind a title that sits outside its block. */
+.block:not([data-label="inside"]) > .block-title { align-self: center; background: var(--ground); }
+.block[data-label="before"] { flex-direction: row-reverse; text-align: right; }
+.block-body { position: relative; display: flex; flex: none; justify-content: space-between; overflow: hidden; border: 2px solid var(--color); background: var(--color); color: var(--on-color); transition: translate 0.15s; }
+.block:hover .block-body, .block:focus-visible .block-body { translate: 0 -4px; }
+.block:hover strong { text-decoration: underline; text-decoration-thickness: 0.09em; }
+.block:focus-visible { z-index: 2; }
+.block[data-example] .block-body { border: 2px dashed var(--line); }
+/* Runs off the edge of the page when there's more in the strip before or after. */
+.block[data-from-before] .block-body { margin-left: calc(var(--gutter) * -1); padding-left: var(--gutter); box-sizing: content-box; border-left: 0; }
+.block[data-goes-on] .block-body { margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); box-sizing: content-box; border-right: 0; }
+
+/* Above the playhead, so it never crosses out a title. */
+.block-title { position: relative; z-index: 2; display: flex; flex: none; flex-direction: column; justify-content: center; padding: 0 0.5em; white-space: nowrap; }
+.block-title strong { font-size: calc(var(--scale) * 1em); font-weight: 850; font-stretch: var(--stretch); line-height: 0.98; letter-spacing: -0.02em; }
+.block-title small { margin-top: 0.25em; font-size: max(0.72em, 0.6875rem); font-weight: 650; line-height: 1.1; }
+.block-shapes { display: flex; flex: none; align-items: flex-end; height: 100%; margin-left: auto; }
+.block-shapes svg { flex: none; width: calc(var(--height) * var(--row) - 8px); height: auto; overflow: visible; }
+.block:not([data-label="inside"]) .block-shapes { width: 100%; margin: 0; justify-content: center; }
+.block:not([data-label="inside"]) .block-shapes svg { max-width: 100%; }
+
+.block[data-state="past"] .block-body { background: color-mix(in oklab, var(--color) 38%, var(--paper)); color: var(--ink); }
+.block[data-state="past"] .block-shapes { opacity: 0.35; }
+.block[data-state="past"]:not([data-example]) .block-body { border-color: transparent; }
+.block[data-state="current"] .block-body { outline: 4px solid var(--yellow); outline-offset: 1px; }
+
+.half-months { display: none; }
+@media (max-width: 60rem) {
+  .whole-month { display: none; }
+  .half-months { display: grid; gap: 1.25rem; }
+  .strip-days b { font-size: 0.875rem; }
+}
+
+/* The other views: each month as a calendar page, with its name above it or up its side. */
+[data-view^="calendar"] .month { padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+[data-view="calendar-side"] .month { --name: clamp(2.75rem, 8.5vw, 8.5rem); display: grid; grid-template-columns: calc(var(--name) * 0.86) minmax(0, 1fr); gap: 1rem clamp(0.5rem, 2vw, 2rem); }
+[data-view="calendar-side"] .month-head { display: contents; }
+[data-view="calendar-side"] .month-head h3 { position: sticky; top: 8rem; grid-area: 2 / 1; align-self: start; justify-self: center; font-size: var(--name); font-stretch: var(--fit); white-space: nowrap; writing-mode: vertical-rl; rotate: 180deg; }
+[data-view="calendar-side"] .month-head p { grid-area: 1 / 2; justify-self: start; }
+[data-view="calendar-side"] :is(.grid-wide, .grid-narrow) { grid-area: 2 / 2; min-width: 0; }
+.grid-narrow { display: none; }
+.month-grid { container-type: inline-size; border: 3px solid var(--line); }
+.grid-names { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 0.4rem 0; background: var(--line); color: var(--ground); font-size: 0.9375rem; font-weight: 800; text-align: center; }
+.week { position: relative; display: flow-root; min-height: calc(100cqi / 7 * 0.72); padding: 2.1rem 0 0.35rem; font-size: min(calc(100cqi / 7 * var(--type)), 1.3rem); }
+.week + .week { border-top: 2px solid var(--line); }
+.week-days { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.week-days > div { padding: 0.25rem 0.45rem; border-left: 2px solid var(--line); font-size: 1.125rem; font-weight: 850; line-height: 1.4; }
+.week-days > :first-child { border-left: 0; }
+.week-days > [data-weekend] { background: color-mix(in srgb, var(--line) 8%, transparent); }
+.week-days > [data-empty] { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--line) 22%, transparent) 0 2px, transparent 2px 9px); }
+.week-days > [data-today] { background: var(--red); color: var(--ink); }
+.week-days small { float: right; font-size: 0.875rem; font-weight: 800; }
+.month-grid .block[data-label="inside"] .block-title { max-width: 100%; }
+.month-grid .block-title small { white-space: normal; }
+/* Weeks are cut at the grid, so blocks that go on stop flush with its edge. */
+.month-grid .block[data-from-before] .block-body { margin-left: 0; padding-left: 0; box-sizing: border-box; }
+.month-grid .block[data-goes-on] .block-body { margin-right: 0; padding-right: 0; box-sizing: border-box; }
+
+@media (max-width: 45rem) {
+  .grid-wide { display: none; }
+  .grid-narrow { display: block; }
+  .week { min-height: calc(100cqi / 7); padding-top: 1.7rem; }
+  .week-days > div { padding: 0.15rem 0.3rem; font-size: 0.9375rem; }
+  .week-days small { display: none; }
+}
+
+/* The card that opens from a block. */
+.challenge-card { width: min(46rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); padding: 0; border: 0; background: var(--color); color: var(--on-color); }
+.challenge-card[data-example] { border: 4px dashed var(--ink); }
+.challenge-card::backdrop { background: rgb(19 18 17 / 0.72); }
+.card-body { display: grid; }
+.card-body :focus-visible { outline-color: currentColor; box-shadow: none; }
+.card-top, .card-nav { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem clamp(1rem, 4vw, 2rem); font-weight: 750; }
+.card-top button, .card-nav button { min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+.card-nav button:disabled { visibility: hidden; }
+.card-shapes { display: flex; height: clamp(4.5rem, 16vw, 8rem); overflow: hidden; }
+.card-shapes svg { flex: none; height: 100%; aspect-ratio: 1; }
+.card-text { padding: clamp(1.5rem, 4vw, 2.25rem) clamp(1rem, 4vw, 2rem) 1rem; }
+.card-text > * + * { margin-top: 1.25rem; }
+.card-text h2 { font-size: clamp(2.5rem, 9vw, 4.75rem); font-stretch: var(--stretch); line-height: 0.9; }
+.card-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; font-weight: 750; }
+
+.earlier-challenges { padding: clamp(3rem, 7vw, 6rem) var(--gutter); background: var(--ink); color: var(--paper); }
+.earlier-challenges > * + * { margin-top: 1.5rem; }
+.earlier-challenges ul { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
+.earlier-challenges li { flex: 1 0 auto; max-width: 100%; }
+.earlier-challenges li a { display: block; padding: 0.5em 0.6em; background: var(--color); color: var(--on-color); font-size: clamp(1.25rem, 2.6vw, 2.25rem); font-weight: 850; font-stretch: var(--stretch); line-height: 1; letter-spacing: -0.02em; text-decoration: none; }
+.earlier-challenges li a:hover { text-decoration: underline; text-decoration-thickness: 0.09em; }
+.earlier-challenges :focus-visible { outline-color: var(--paper); box-shadow: none; }
+
+@media (max-width: 45rem) {
+  .challenges-top > div, .calendar-intro { grid-template-columns: minmax(0, 1fr); }
+  .month-jump { padding: 0 0.25rem; }
+  .month-jump a { padding: 0.75rem 0; }
+  .month-jump a > span { display: none; }
+  .month-jump .jump-today { margin-left: 0.25rem; padding-inline: 0.6rem; }
+  .month { scroll-margin-top: 4.75rem; }
+  .view-switch { padding: 0; }
+  .view-switch button { flex: 1 1 auto; padding: 0 0.25rem; font-size: clamp(0.875rem, 4vw, 1rem); }
+  /* A sheet along the bottom, within reach of a thumb. */
+  .challenge-card { width: 100%; max-height: 88dvh; margin: auto 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .block-body { transition: none; } }

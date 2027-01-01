@@ -46,7 +46,7 @@ mkdir -p node_modules && xattr -w com.dropbox.ignored 1 node_modules
 | Events | One file per event in `content/events/` |
 | Challenges | One file per challenge in `content/challenges/` |
 | Photos | `content/photos.yml`, after importing the image |
-| Music map places | `content/map/locations.geojson`. See [Adding a place](docs/map.md#adding-a-place) |
+| Music map places | `content/map/locations.geojson`. See [Adding a place](docs/map.md#adding-a-place), then run `npm run export-map-preview` to update the homepage picture |
 | Join form, Discord, Meetup, YouTube, Linktree and Google map | `content/links.yml` |
 | Menu | `content/navigation.yml` |
 
@@ -76,7 +76,13 @@ end_date: 2027-02-03
 ---
 ```
 
-It moves to the archive after its last day. `status: completed` is for older challenges with no recorded dates. When nothing is running, the site points people to Discord.
+It appears on the challenge calendar at the right place and length, and moves to the archive after its last day. `status: completed` is for older challenges with no recorded dates. When nothing is running, the site points people to Discord.
+
+The calendar also shows made-up challenges from `content/example-challenges.yml`, labelled as examples. They only fill it out while we design it. Replace the list with `[]` to remove them all.
+
+The calendar has three styles to choose between, switched at its top. To link to one, add `?view=calendar` (month on top) or `?view=calendar-side` (month on side). The timeline is the default.
+
+To see the site on another day while developing, add a date to the address: http://localhost:5173/challenges/?today=2027-05-18
 
 ### Photos and flyers
 

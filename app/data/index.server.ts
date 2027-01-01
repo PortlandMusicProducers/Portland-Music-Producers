@@ -3,8 +3,8 @@
 import { byName } from "../domain/locations";
 import { byNewestChallenge } from "../domain/schedule";
 import type {
-  Challenge, ChallengeDetail, CommunityEvent, EventDetail, ImageAsset, MapCategory, MapLocation, NavigationItem, Photo,
-  SiteLinks,
+  CalendarChallenge, Challenge, ChallengeDetail, CommunityEvent, EventDetail, ImageAsset, MapCategory, MapLocation, MapPreviewImages,
+  NavigationItem, Photo, SiteLinks,
 } from "../domain/types";
 import * as files from "./files.server";
 
@@ -69,9 +69,34 @@ export async function getChallenge(slug: string): Promise<ChallengeDetail | unde
   );
 }
 
+/** Every challenge that touches the year, real or example, in date order. */
+export async function getChallengeCalendar(year: number): Promise<CalendarChallenge[]> {
+  const [challenges, examples] = await Promise.all([getChallenges(), files.readExampleChallenges()]);
+  const real = challenges.flatMap(({ slug, title, prompt, startDate, endDate }) =>
+    startDate && endDate ? [{ slug, title, prompt, startDate, endDate, example: false }] : [],
+  );
+  const madeUp = examples.map(({ id, title, prompt, start_date, end_date }) =>
+    ({ slug: `example-${id}`, title, prompt, startDate: start_date, endDate: end_date, example: true }),
+  );
+  return [...real, ...madeUp]
+    .filter(({ startDate, endDate }) => startDate <= `${year}-12-31` && endDate >= `${year}-01-01`)
+    .sort((a, b) => a.startDate.localeCompare(b.startDate) || a.slug.localeCompare(b.slug));
+}
+
 export async function getPhotos(): Promise<Photo[]> {
   const [photos, sizes] = await Promise.all([files.readPhotos(), files.readImageSizes()]);
   return photos.map((photo) => ({ ...photo, image: findImage(sizes, `photos/${photo.id}`, "photos.yml") }));
+}
+
+/** Pictures of the music map, made by `npm run export-map-preview`. */
+export async function getMapPreview(): Promise<MapPreviewImages> {
+  const sizes = await files.readImageSizes();
+  const picture = (id: string): ImageAsset => {
+    const size = sizes[id];
+    if (!size) throw new Error(`No picture named "${id}". Make it with npm run export-map-preview`);
+    return { id, ...size };
+  };
+  return { wide: picture("map/preview-wide"), tall: picture("map/preview-tall") };
 }
 
 /** Everything on the music map. Where each detail came from stays in the file, since visitors don't need it. */
@@ -99,6 +124,7 @@ export async function getLinks(): Promise<SiteLinks> {
     meetup: links.meetup,
     youtube: links.youtube,
     linktree: links.linktree,
+    musicportland: links.musicportland,
     mapPage: links.map_page,
     mapSuggest: links.map_suggest,
   };
