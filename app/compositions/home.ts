@@ -21,8 +21,15 @@ export const homeComposition: Composition = {
       place: { left: -14, bottom: -9, width: 36, layer: "front" }, small: { left: 4, bottom: -13, width: 44 },
     },
     {
-      id: "hero.steps", kind: "shape", shape: "steps", color: "blue", anchor: "hero",
-      place: { right: 0, bottom: -0.1, width: 26 }, small: { width: 46 },
+      // The same steps as before, reaching further left to make a landing wide enough for the door.
+      // Their height sets the room left under the hero photo in home.css: change both together.
+      id: "hero.steps", kind: "shape", shape: "landing", color: "blue", anchor: "hero",
+      place: { right: 0, bottom: -0.1, width: 36, layer: "front" }, small: { width: 57 },
+    },
+    {
+      // The guildhall door, on the landing (the right 36% of the steps), with room to stand in front.
+      id: "hero.door", kind: "bespoke", component: "guild-door", anchor: "hero.steps",
+      place: { right: 5.5, bottom: 100, width: 15.3, minWidth: 40 },
     },
 
     // Events

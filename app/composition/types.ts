@@ -39,7 +39,7 @@ type Base = {
   behavior?: Behavior;
 };
 
-export type ShapeName = "disc" | "arc" | "steps" | "stripes" | "half";
+export type ShapeName = "disc" | "arc" | "steps" | "landing" | "stripes" | "half";
 
 export type CompositionObject =
   | (Base & { kind: "shape"; shape: ShapeName; color: Color })

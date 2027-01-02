@@ -37,6 +37,10 @@ All options are in `app/composition/types.ts`. `npm test` catches repeated ids, 
 - **Add something custom,** such as an instrument, animation or 3D scene: write a React component and register it in `bespoke.tsx`. Load heavy ones only when needed. `ToneBars.tsx` is an example.
 - **Use artwork on another page:** wrap it in `<Scene>`, mark places with `<Anchor>`, and add a file to `app/compositions/`. Include it in `check.test.ts`.
 
+## Clicks
+
+Artwork never takes clicks unless it asks to, as the tone bars do. The box holding an anchor's content lets clicks through to artwork behind it, and the content inside still takes them.
+
 ## Limits
 
 This is not a page builder. It has no saving, dragging or live editing. A visual editor could later read and write the same objects, and they could be stored in a database, because they contain no code.

@@ -22,6 +22,11 @@ jobs:
       - run: npm ci
       # Types, tests, build, then links and files in the finished site. Nothing is published if this fails.
       - run: npm run check
+        # Realtime multiplayer for visitor characters. Repository variables, not secrets: the
+        # publishable key is meant to be public. Unset, the site builds without multiplayer.
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
       - if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:

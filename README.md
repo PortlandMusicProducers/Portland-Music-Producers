@@ -6,6 +6,7 @@ The site for [Portland Music Producers](https://www.portlandmusicproducers.com),
 - [Architecture and hosting](docs/architecture.md)
 - [Homepage artwork](docs/composition.md)
 - [Music map](docs/map.md)
+- [Visitor characters](docs/platformer.md), an experiment
 - [Performance principles](docs/performance.md)
 
 > **Pushing to `main` publishes the live site**, once the checks pass. See [Publishing](docs/architecture.md#publishing) for how it works and how to undo a change.

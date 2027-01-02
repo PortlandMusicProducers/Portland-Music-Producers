@@ -1,5 +1,8 @@
 .anchor { position: relative; }
 .anchor-content { position: relative; z-index: 1; }
+/* The content box itself lets clicks through to artwork behind it; the content inside still takes them. */
+.anchor-content { pointer-events: none; }
+.anchor-content > * { pointer-events: auto; }
 
 .object {
   position: absolute;
