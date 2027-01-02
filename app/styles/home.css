@@ -5,7 +5,9 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   align-items: center;
   min-height: min(48rem, calc(100vh - 5.5rem));
-  padding-bottom: clamp(6rem, 12vw, 12rem);
+  /* Room under the photo for the steps (hero.steps in compositions/home.ts: 36% wide, 0.4 as tall
+     as wide, so 14.4vw), plus a gap, so the landing never runs into the photo's corner. */
+  padding-bottom: max(6rem, calc(14.4vw + 2rem));
 }
 .hero-words { justify-self: start; position: relative; z-index: 3; padding: clamp(1.5rem, 3vw, 3rem) 0 0 var(--gutter); }
 .hero h1 { font-size: clamp(4rem, 10.2vw, 11.5rem); line-height: 0.8; letter-spacing: -0.045em; }
@@ -16,6 +18,8 @@
 .hero .lead { margin-top: clamp(1.5rem, 2.6vw, 2.5rem); max-width: 22ch; }
 .actions { margin-top: 1.5rem; }
 .hero-next { max-width: 24ch; margin-top: 1.25rem; font-weight: 700; }
+/* Leaves clear yellow beside the photo for the door on the top step. */
+.hero-photo { margin-right: clamp(4rem, 10vw, 10rem); }
 .hero-photo img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 45% 50%; border-radius: 50% 0 0 0 / 62% 0 0 0; }
 
 .band { padding: clamp(4.5rem, 10vw, 10rem) var(--gutter); }
@@ -38,7 +42,7 @@
 .wall li:nth-child(4n + 3) { font-stretch: 122%; }
 .wall li:nth-child(4n) { font-stretch: 82%; font-weight: 420; }
 .wall a { text-decoration: none; }
-.wall a:hover { background: var(--ink); color: var(--pink); }
+.wall a:hover, .wall a[data-underfoot] { background: var(--ink); color: var(--pink); }
 
 .map { padding-block: clamp(3.5rem, 6vw, 6rem); background: var(--mint); }
 .map > .anchor-content > h2 + .lead { max-width: 46ch; margin-top: clamp(1rem, 1.6vw, 1.5rem); }
@@ -65,13 +69,31 @@
 }
 @keyframes pluck { from { transform: scaleY(1.25); } to { transform: none; } }
 
+.guild-door { position: relative; }
+.guild-door button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
+.guild-door svg { display: block; width: 100%; overflow: visible; }
+.guild-door-way { fill: var(--ink); }
+.guild-door-panel { fill: var(--red); transform-origin: 0 0; }
+.guild-door-panel circle { fill: var(--yellow); }
+/* Tried, but locked: it rattles in its frame, the handle jiggles, or it gives a crack and catches. */
+@media (prefers-reduced-motion: no-preference) {
+  .guild-door[data-tried="knock"] .guild-door-panel { animation: guild-door-knock 0.3s ease-out 3; }
+  .guild-door[data-tried="handle"] .guild-door-handle { animation: guild-door-handle 0.18s ease-in-out 5; }
+  .guild-door[data-tried="handle"] .guild-door-panel { animation: guild-door-knock 0.18s linear 5; }
+  .guild-door[data-tried="shove"] .guild-door-panel { animation: guild-door-shove 0.45s ease-out 2; }
+}
+@keyframes guild-door-knock { 20% { transform: translateX(0.8px); } 45% { transform: translateX(-0.5px); } 70% { transform: none; } }
+@keyframes guild-door-handle { 50% { transform: translateY(2.5px); } }
+@keyframes guild-door-shove { 35% { transform: scaleX(0.94); } 55% { transform: scaleX(0.975); } 100% { transform: none; } }
+
 /* Keeps the heading clear of the stripes beside it. */
 @media (max-width: 52rem) {
   .map h2 { max-width: 10ch; }
 }
 @media (max-width: 45rem) {
   .map-poster .button { bottom: 2.25rem; padding: 0.75em 0.9em; font-size: 1rem; }
-  .hero > .anchor-content { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; min-height: 0; padding-bottom: 7rem; }
+  /* The steps are 57% wide here, so 22.8vw tall. */
+  .hero > .anchor-content { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; min-height: 0; padding-bottom: max(7rem, calc(22.8vw + 1.5rem)); }
   .hero h1 { font-size: clamp(4rem, 23vw, 10rem); }
   .hero-words { padding-right: var(--gutter); }
   .hero-photo { margin-left: var(--gutter); }

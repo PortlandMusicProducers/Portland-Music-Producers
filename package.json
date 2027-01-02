@@ -19,6 +19,7 @@
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.2",
     "@react-router/node": "^8.5.5",
+    "@supabase/supabase-js": "^2.121.0",
     "isbot": "^5.2.11",
     "maplibre-gl": "^6.23.1",
     "react": "^19.3.1",

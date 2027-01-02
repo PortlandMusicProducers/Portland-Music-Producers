@@ -10,6 +10,8 @@ import { useToday } from "../components/Today";
 import { useSiteLinks } from "../components/useSiteLinks";
 import { Anchor, Scene } from "../composition/Anchor";
 import { homeComposition } from "../compositions/home";
+import { usePlatformer } from "../platformer/usePlatformer";
+import { homeWorld } from "../platformer/worlds/home";
 import { getChallenges, getEvents, getMapPreview, getPhotos } from "../data/index.server";
 import { challengeState, formatDate, headlineEvent, upcomingEvents } from "../domain/schedule";
 import { pageMeta } from "../site";
@@ -26,6 +28,7 @@ export async function loader() {
 export default function Home({ loaderData: { events, challenges, photos, mapPreview } }: Route.ComponentProps) {
   const today = useToday();
   const { meetup } = useSiteLinks();
+  usePlatformer(homeWorld);
   const headline = headlineEvent(events, today);
   const others = upcomingEvents(events, today).filter((event) => event !== headline);
   const past = challenges.filter((challenge) => challengeState(challenge, today) === "past");
